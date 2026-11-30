@@ -513,7 +513,7 @@ html.has-ribbon main.wrap > .sheet .grip, html.has-ribbon main.wrap > .cover .gr
   .sheet h2 { font-size: 1.6rem; }
 }
 
-.ribbon { position: fixed; top: 0; left: 0; right: 0; z-index: 62; height: 92px; display: flex; align-items: stretch; background: #3b4453; border-bottom: 1px solid #222832; color: #e6e9ee; font: 400 0.8rem/1.2 var(--body); padding: 4px 6px; gap: 4px; box-shadow: 0 2px 14px rgba(0,0,0,.3); }
+.ribbon { position: absolute; top: 0; left: 0; right: 0; z-index: 62; height: 92px; display: flex; align-items: stretch; background: #3b4453; border-bottom: 1px solid #222832; color: #e6e9ee; font: 400 0.8rem/1.2 var(--body); padding: 4px 6px; gap: 4px; box-shadow: 0 2px 14px rgba(0,0,0,.3); }
 .ribbon[hidden] { display: none; }
 html.has-ribbon body { padding-top: 92px; }
 .rb-panel { display: grid; grid-template-rows: 1fr 18px; background: #3b4453; border: 1px solid transparent; }
@@ -553,7 +553,7 @@ html.has-ribbon body { padding-top: 92px; }
 .rb-prompt::before { content: "Command: "; color: #8d98a8; }
 .rb-prompt.hot { color: #ffc94a; }
 .rb-help { width: 340px; left: auto; right: 0; padding: 10px 12px; gap: 8px; font: 400 0.8rem/1.5 var(--body); color: #c7cfdb; }
-.rb-tip { position: fixed; top: 104px; left: 50%; transform: translateX(-50%); z-index: 63; max-width: 520px; display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 14px 16px; background: #1f2530; border: 1px solid #ffc94a; color: #dfe5ee; font: 400 0.85rem/1.5 var(--body); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.rb-tip { position: absolute; top: 104px; left: 50%; transform: translateX(-50%); z-index: 63; max-width: 520px; display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 14px 16px; background: #1f2530; border: 1px solid #ffc94a; color: #dfe5ee; font: 400 0.85rem/1.5 var(--body); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
 .rb-tip b { color: #ffc94a; font: 600 0.72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .rb-tip span { grid-column: 1; }
 .rb-tip kbd { font: 500 0.75rem var(--mono); border: 1px solid #5a6475; padding: 0 5px; }
