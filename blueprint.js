@@ -84,7 +84,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     MODEL: ['Home board', 'index.html'], HOME: ['Home board', 'index.html'],
     CASE: ['Revolut case study', 'casestudy.html'], REVOLUT: ['Revolut case study', 'casestudy.html'],
     THESIS: ['Thesis research', 'thesis.html'],
-    APP: ['UX Research App', 'app.html'],
+    APP: ['ScrUX – UX Research App', 'app.html'],
     TOOLS: ['Studio drawing tools', 'tools.html'],
     MAKING: ['3D printed objects', 'making.html'],
     BUS: ['Bus widget', home + '#s3'],
@@ -116,7 +116,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   }
   bar.innerHTML =
     '<span class="sb-menu" aria-hidden="true"><i></i><i></i><i></i></span>' +
-    tab('model', 'Model', 'index.html') + tab('app', 'Research<span class="sb-long">&nbsp;App</span>', 'app.html') +
+    tab('model', 'Model', 'index.html') + tab('app', 'ScrUX', 'app.html') +
     tab('layout1', 'Revolut', 'casestudy.html') + tab('bus', 'Bus<span class="sb-long">&nbsp;Widget</span>', home + '#s3') +
     tab('layout2', 'Thesis', 'thesis.html') + tab('tools', 'Tools', 'tools.html') + tab('making', 'Making', 'making.html') +
     '<span class="sb-iso" hidden></span>' +
