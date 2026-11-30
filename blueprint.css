@@ -139,7 +139,7 @@ figcaption b { color: var(--text); font-weight: 500; }
 
 /* Thesis page additions */
 .crumb { display:flex; gap:10px; align-items:center; font: 500 0.8rem var(--mono); letter-spacing:0.08em; text-transform:uppercase; }
-.crumb { position: sticky; top: 0; z-index: 30; justify-self: start; align-self: start; padding: 8px 12px; background: var(--ground); border: 1px solid rgba(255,255,255,0.22); border-top: 0; }
+.crumb { position: sticky; top: 0; z-index: 30; justify-self: start; align-self: start; padding: 8px 12px; background: var(--ground); border: 1px solid rgba(255,255,255,0.22); }
 html.has-ribbon:not(.rb-closed) .crumb { top: 92px; }
 .findings { list-style:none; margin:0; padding:0; display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); border:1px solid var(--line-soft); }
 .findings li { padding:16px; display:grid; gap:6px; align-content:start; min-width:0; }
