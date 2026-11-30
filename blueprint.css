@@ -28,7 +28,7 @@ body {
   color: var(--text);
   font: 400 1.0625rem/1.6 var(--body);
 }
-.wrap { max-width: 1440px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 0; display: grid; gap: 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 0; display: grid; gap: 48px; }
 a { color: var(--text); text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 a:hover { color: var(--mark); }
 a:focus-visible { outline: 2px dashed var(--mark); outline-offset: 4px; }
