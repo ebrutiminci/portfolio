@@ -88,7 +88,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     TOOLS: ['Studio drawing tools', 'tools.html'],
     MAKING: ['3D printed objects', 'making.html'],
     BUS: ['Bus widget', home + '#s3'],
-    CV: ['Open CV', 'Ebru-Timinci-CV.pdf?v=20261116'],
+    CV: ['Open CV', 'Ebru-Timinci-CV.pdf?v=20261129g'],
     LINKEDIN: ['LinkedIn', 'https://www.linkedin.com/in/ebru-timinci/'],
     GITHUB: ['GitHub', 'https://github.com/ebrutiminci'],
     X: ['X', 'https://x.com/ebrutiminci'],
@@ -254,7 +254,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     } else if (act === 'zoom') { zoom(nearestImage());
     } else if (act === 'help') { input.value = ''; render(''); cmd.classList.add('open'); input.focus();
     } else if (act.indexOf('tool:') === 0) { if (window.BPTools) say(window.BPTools.cmd(act.slice(5)), 4000);
-    } else if (/^https?:|\.pdf$/.test(act)) { var w = window.open(act, '_blank'); if (w) { try { w.opener = null; } catch (e) {} say('Opened ' + CMDS[name][0] + ' in a new tab'); } else { location.href = act; }
+    } else if (/^https?:|\.pdf(\?|$)/.test(act)) { var w = window.open(act, '_blank'); if (w) { try { w.opener = null; } catch (e) {} say('Opened ' + CMDS[name][0] + ' in a new tab'); } else { location.href = act; }
     } else { location.href = act; }
   }
   function render(q) {
