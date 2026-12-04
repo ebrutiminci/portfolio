@@ -37,7 +37,7 @@
     <p class="ann">Sheet 01 · Web app, live · 2026</p>
     <div class="cover-main">
       <h1>ScrUX – UX Research App<small>From an idea to real user research</small></h1>
-      <p class="lede">Founders often ask friends "would you use this?" and hear a polite yes. This app turns one sentence about an idea into research that can prove it wrong.</p>
+      <p class="lede">Founders often ask friends "would you use this?" and hear a polite yes. ScrUX turns a founder's idea into user research they can run the same day: interview questions, a survey that checks itself for bias, desk research and, once answers come in, a findings deck. I designed and built it on my own, next to a full-time job.</p>
       <p class="motto"><b>"Fall in love with the problem, not the solution."</b> The rule the app is built on</p>
       <div class="legend"><span class="tag on">Plan</span><span class="tag on">Research</span><span class="tag on">Synthesize</span><span class="tag on">Design</span><span class="tag on">Build</span></div>
     </div>
@@ -155,143 +155,154 @@
     </aside>
   </article>
 
-  <article class="sheet" aria-labelledby="a1">
+  <article class="sheet" id="problem" aria-labelledby="h-problem">
     <div class="sheet-body">
       <p class="ann">Plan</p>
-      <h2 id="a1">Start with one sentence</h2>
-      <p>The first screen asks a single question: what are you building? Before any research, the app rewrites the idea from the customer's side, so the founder starts from the problem people have, not the feature they want to build.</p>
-      <div class="plates">
-      <figure>
-        <div class="vp"><img src="img/app-start.jpg" alt="The start screen: the title What are you building? above a single input that says Describe your idea" width="1400" height="657" loading="lazy"></div>
-        <figcaption><b>Viewport B.</b> One question, one input. A short progress line shows where you are.</figcaption>
-      </figure>
-      <figure>
-        <div class="vp"><img src="img/app-projects.jpg" alt="The app writing the idea from the customer's side, with a sidebar listing saved projects" width="1400" height="657" loading="lazy"></div>
-        <figcaption><b>Viewport C.</b> The idea, rewritten from the customer's side. Projects stay in the sidebar.</figcaption>
-      </figure>
-      </div>
-      <p class="sub">There is no account. Projects are saved in the browser only, and "Restore from a backup" brings them back. People can try it without handing over an email.</p>
+      <h2 id="h-problem">The problem</h2>
+      <p>I am in an environment where everybody has bright ideas all day long. Some make it to coding, some make it even live but never to research. And I thought having a tool for bridging ideas to research would make everyone feel more tempted to actually listen to what users want.</p>
+      <p>The tools that exist don't close that gap. Survey builders and interview templates assume you already know what to ask. What founders lack is the step before that: turning a vague idea into the one bet worth testing, and into questions that won't just tell them what they want to hear.</p>
     </div>
     <aside class="titleblock" aria-label="Sheet details">
-      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A2</span></span><span class="ann">Detail 2<br>Start</span></div>
-      <div><span class="ann">Input</span><b>One sentence</b></div>
-      <div><span class="ann">Storage</span><b>This browser only</b></div>
-      <div><span class="ann">Sign-up</span><b>None</b></div>
+      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A2</span></span><span class="ann">Detail 2<br>Problem</span></div>
+      <div><span class="ann">Role</span><b>Research, UX, UI, front and back end</b></div>
+      <div><span class="ann">Timeline</span><b>17 Oct – 25 Nov 2026</b></div>
+      <div><span class="ann">Live</span><b><a href="https://ux-research-app-one.vercel.app" target="_blank" rel="noopener">ux-research-app-one.vercel.app</a></b></div>
     </aside>
   </article>
 
-  <article class="sheet" aria-labelledby="a2">
-    <div class="sheet-body">
-      <p class="ann">Plan</p>
-      <h2 id="a2">Pick how to learn</h2>
-      <p>Then the founder picks a method. The four cards follow the order I learned in my Google UX course: start at your desk, check the money, count with a survey, and understand why with interviews. Each card says what it costs in people and time, so nobody runs interviews when a desk search would answer the question.</p>
-      <figure>
-        <div class="vp"><img src="img/app-methods.jpg" alt="Four method cards: desk research, profitability, survey and interviews, each with a one-line goal and how many people it needs" width="1400" height="657" loading="lazy"></div>
-        <figcaption><b>Viewport D.</b> Four methods, each with its cost in people: none, AI estimates, many quick answers, 5 to 8 deep ones.</figcaption>
-      </figure>
-    </div>
-    <aside class="titleblock" aria-label="Sheet details">
-      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A3</span></span><span class="ann">Detail 3<br>Methods</span></div>
-      <div><span class="ann">Methods</span><b>Desk research, profitability, survey, interviews</b></div>
-      <div><span class="ann">Interviews</span><b>5 to 8 people</b></div>
-    </aside>
-  </article>
-
-  <article class="sheet" aria-labelledby="a3">
+  <article class="sheet" id="research" aria-labelledby="h-research">
     <div class="sheet-body">
       <p class="ann">Research</p>
-      <h2 id="a3">Desk research: the competitor audit</h2>
-      <p>The audit explains direct and indirect competitors in plain words, with an example, then fills a table with two of each: what they offer, who it's for, price, strengths and weaknesses. Every cell can be changed, and the whole audit copies out in one click.</p>
+      <h2 id="h-research">Research</h2>
+      <p>I started from what I see go wrong in early research again and again:</p>
+      <ul class="steps">
+        <li><b>Questions about the future.</b> "Would you use this?" gets a polite yes, not a fact.</li>
+        <li><b>Leading questions.</b> The answer is in the question, so people give it back.</li>
+        <li><b>No rule for failure.</b> Without deciding beforehand what would count as "no", every result reads as a yes.</li>
+        <li><b>Testing everything at once.</b> The riskiest assumption gets lost among the easy ones.</li>
+      </ul>
+      <p>I shipped a first version (v0) on 17 Oct and reviewed it the next day as a researcher would. That review gave the first round of fixes: show the riskiest assumption at the top of every plan, put the founder's own topic into interview questions, add a way to go back, and add decoy options to the survey's filter question.</p>
       <figure>
-        <div class="vp"><img src="img/app-audit.jpg" alt="The competitor audit screen: a short explanation of direct and indirect competitors above a table that is loading two of each" width="1400" height="657" loading="lazy"></div>
-        <figcaption><b>Viewport E.</b> Two direct and two indirect competitors, loading into an editable table.</figcaption>
+        <div class="vp"><img src="img/scrux-before-after.jpg" alt="The mirror screen twice. Before, v0 in October: keyboard mashing pasted into a fixed sentence. After, ScrUX today: a dating app idea rewritten from the customer's side, with a projects sidebar and a Back button." width="1600" height="1112" loading="lazy"></div>
+        <figcaption><b>Viewport B.</b> Before and after. In v0 the mirror pasted the founder's words into a fixed sentence, so even keyboard mashing passed as an idea, and there was no way back or to save. Today the AI rewrites the answers from the customer's side, every word can be edited, and projects are saved with a Back button. The founder has to recognise their own bet here, so the mirror had to say something true.</figcaption>
+      </figure>
+      <p>The first idea I tested was a new dating app. I started with my close circle, then widened it to strangers on Reddit. Thankfully, the tool didn't let me put my own bias into the survey, and the results even surprised me.</p>
+      <p>The tool also helped with the interview questions and the desk research. The profitability step came later: I added it after a friend I showed the app to asked how the idea would make money.</p>
+      <figure>
+        <div class="vp"><img src="img/scrux-profitability.jpg" alt="The profitability step, with AI estimates marked as estimates to replace with real numbers" width="1562" height="730" loading="lazy"></div>
+        <figcaption><b>Viewport C.</b> The profitability step, added after user feedback. AI numbers are marked as estimates to replace with real ones.</figcaption>
       </figure>
     </div>
     <aside class="titleblock" aria-label="Sheet details">
-      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A4</span></span><span class="ann">Detail 4<br>Audit</span></div>
-      <div><span class="ann">Output</span><b>Editable competitor table</b></div>
-      <div><span class="ann">Export</span><b>Copy audit</b></div>
+      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A3</span></span><span class="ann">Detail 3<br>Research</span></div>
+      <div><span class="ann">v0 shipped</span><b>17 Oct, reviewed the next day</b></div>
+      <div><span class="ann">First test</span><b>A dating app idea</b></div>
+      <div><span class="ann">Added from feedback</span><b>Profitability step</b></div>
     </aside>
   </article>
 
-  <article class="sheet" aria-labelledby="a4">
+  <article class="sheet" id="decisions" aria-labelledby="h-decisions">
     <div class="sheet-body">
-      <p class="ann">Research</p>
-      <h2 id="a4">Survey: count how common it is</h2>
-      <p>The survey screen starts with the decision, not the questions: what you'll decide, who should answer, when to send it, how many answers to aim for, how long it takes, and how answers stay private. Then come the questions, grouped by what they test.</p>
-      <figure>
-        <div class="vp"><img src="img/app-survey.jpg" alt="The survey plan: you'll decide build it or not, who should answer, when, aim for at least 30 answers, about 3 minutes per person, anonymous unless you leave your email" width="1400" height="657" loading="lazy"></div>
-        <figcaption><b>Viewport F.</b> The plan comes first. Then copy the survey, or turn it into a Google Form.</figcaption>
-      </figure>
-      <div class="check" aria-label="Example of the live bias check">
-        <p class="ann">Bias check, live while you edit</p>
-        <p class="q"><s>Would you use an app that reminds you to drink water?</s></p>
-        <p class="flag">Future question · yes/no question</p>
-        <p class="q fix">Tell me about the last time you forgot to drink water during a workday.</p>
-      </div>
-      <p class="sub">Click any line to change the wording. If the new wording leads people to an answer, the app flags it while you type.</p>
-    </div>
-    <aside class="titleblock" aria-label="Sheet details">
-      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A5</span></span><span class="ann">Detail 5<br>Survey</span></div>
-      <div><span class="ann">Aim for</span><b>30+ answers</b></div>
-      <div><span class="ann">Time</span><b>About 3 minutes</b></div>
-      <div><span class="ann">Export</span><b>Copy, or Google Form</b></div>
-    </aside>
-  </article>
-
-  <article class="sheet" id="example" aria-labelledby="r2">
-    <div class="sheet-body">
-      <p class="ann">Example · a real study</p>
-      <h2 id="r2">A dating app idea, run through the loop</h2>
-      <p>The idea: a dating app with AI built in, to help people past the first messages. H1 was <b>people give up at the first messages.</b> The survey never mentioned AI. 14 people answered between 29 October and 10 November 2026, and 11 of them use dating apps.</p>
+      <p class="ann">Design</p>
+      <h2 id="h-decisions">Design decisions</h2>
       <div class="sched-wrap"><table class="sched">
-        <thead><tr><th scope="col">Rule, written before</th><th scope="col">What came back</th><th scope="col">Verdict</th></tr></thead>
+        <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
         <tbody>
-          <tr><td>"During the first messages" is in the top 2 places people give up</td><td>It is #1: 5 of 11</td><td class="k">Pass</td></tr>
-          <tr><td>At least 1 in 4 pick "Conversations die quickly"</td><td>4 of 11</td><td class="k">Pass</td></tr>
-          <tr><td>The open answers talk about small talk, not something else</td><td>Nobody named small talk. They named silence and paywalls.</td><td class="k">Fail</td></tr>
+          <tr><td>Start with four short questions, not a form</td><td>A founder with a fresh idea won't fill in a canvas. The AI guesses the rest from the first answers, and the founder only corrects it.</td></tr>
+          <tr><td>Show a "mirror" before any plan</td><td>A 40–60 word paragraph shows the idea from the customer's side and names the riskiest bet. It's the moment founders see their own assumption.</td></tr>
+          <tr><td>Check questions while they're typed</td><td>Leading, future-tense, yes/no and feeling-word questions are flagged live, so bad questions never reach a respondent.</td></tr>
+          <tr><td>Write pass/fail rules before the survey goes out</td><td>The results page checks each rule against the answers, so a result can actually say no.</td></tr>
+          <tr><td>AI suggests, the founder decides</td><td>Every AI answer is editable, and AI numbers are labelled as estimates to replace with real ones.</td></tr>
+          <tr><td>Works without an account</td><td>Founders can try the whole flow first. Signing in only adds saving across devices.</td></tr>
+          <tr><td>Results made in the browser</td><td>Counting, the deck and the spreadsheet need no AI and no server, so they cost nothing and the answers don't leave the browser.</td></tr>
         </tbody>
       </table></div>
-      <div class="sched-wrap"><table class="sched">
-        <thead><tr><th scope="col">Do</th><th scope="col">What</th><th scope="col">Because</th></tr></thead>
-        <tbody>
-          <tr><td class="k">Keep</td><td>AI at the first message</td><td>5 of 11 give up there</td></tr>
-          <tr><td class="k">Change</td><td>Keep the AI free, sell "get past hello", and help the receiver reply too</td><td>5 of 6 casual users hit the paywall; 5 of 6 men get no replies</td></tr>
-          <tr><td class="k">Test next</td><td>Does AI help get replies? What do women need?</td><td>Only 1 asked for AI; no woman left an email</td></tr>
-        </tbody>
-      </table></div>
-      <figure>
-        <div class="vp"><img src="img/dating-onepage.jpg" alt="The whole survey on one page: a radial chart with one spoke per person and one ring per answer, a network of shared frustrations in the centre, and a flow from what people want, to their main pain, to where they give up, to what they would change." width="1800" height="1174" loading="lazy"></div>
-        <figcaption><b>Viewport G.</b> Every answer on one page, from the findings deck the app's results step will make. Each spoke is one person.</figcaption>
-      </figure>
-      <p class="note">14 people is a signal, not proof. People appear only as P1 to P14, with no emails.</p>
     </div>
     <aside class="titleblock" aria-label="Sheet details">
-      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A6</span></span><span class="ann">Detail 6<br>Example</span></div>
-      <div><span class="ann">Answers</span><b>14, of them 11 app users</b></div>
-      <div><span class="ann">Rules</span><b>2 of 3 passed</b></div>
-      <div><span class="ann">Verdict</span><b>Build, with 3 changes</b></div>
+      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A4</span></span><span class="ann">Detail 4<br>Decisions</span></div>
+      <div><span class="ann">Decisions</span><b>7</b></div>
+      <div><span class="ann">Rule</span><b>AI suggests, the founder decides</b></div>
+      <div><span class="ann">Account</span><b>Optional</b></div>
     </aside>
   </article>
 
-  <article class="sheet" id="automate" aria-labelledby="r7">
+  <article class="sheet" id="product" aria-labelledby="h-product">
     <div class="sheet-body">
-      <p class="ann">Next · Build</p>
-      <h2 id="r7">From one study to a step in the app</h2>
-      <p>I ran the whole loop by hand on the dating study first, then wrote each step down as a rule. Those rules are the spec for the app's results step: when the survey closes, the founder adds the answers and gets a finished folder back.</p>
-      <ol class="pipeline" aria-label="How the results step works">
-        <li><span class="k">01 · In</span><b>Connect</b><span>The form's answer sheet, the screener question, the "what are you looking for" question, and the pass/fail rules already saved for each hypothesis</span></li>
-        <li><span class="k">02 · Count</span><b>Clean and compare</b><span>People become P1, P2…, and every group is compared on every key answer</span></li>
-        <li><span class="k">03 · Decide</span><b>Draft</b><span>Pass/fail verdicts, expected vs. what we got, and Keep / Change / Test next. The founder edits every line</span></li>
-        <li><span class="k">04 · Out</span><b>Export</b><span>A start-here PDF, the findings deck, a spreadsheet and each slide as an image</span></li>
+      <p class="ann">Build</p>
+      <h2 id="h-product">The product</h2>
+      <p>A founder goes from an idea to a findings deck in five steps:</p>
+      <ol class="steps">
+        <li><b>Describe the idea.</b> Four questions; the AI fills in the rest for the founder to correct.</li>
+        <li><b>See the mirror.</b> The idea from the customer's side, with the riskiest bet named.</li>
+        <li><b>Plan the research.</b> Interview questions about past behaviour, a survey that becomes a Google Form in one click, a competitor table and a first profitability estimate.</li>
+        <li><b>Bring in the answers.</b> A Google Form or Sheet link, or a CSV.</li>
+        <li><b>Download the results folder.</b> A Start here PDF, an 11-slide findings deck, a spreadsheet of every answer and each slide as an image. Emails are removed straight away.</li>
       </ol>
-      <p class="sub">Groups come from one question only, so a finding can never be used to build the groups that "prove" it. The app also pulls the answers again right before export, and it shows counts, never percentages: with small samples, every person counts.</p>
+      <p><b>Built with:</b> plain HTML, CSS and JavaScript on Vercel; the Claude API for the AI steps, kept on the server; Supabase for Google sign-in and saving projects to your account, with row level security; the Google Forms API.</p>
+      <figure>
+        <div class="vp"><img src="img/scrux-mirror.jpg" alt="The mirror: four short answers turned into one paragraph showing the idea from the customer's side" width="1800" height="558" loading="lazy"></div>
+        <figcaption><b>Viewport D.</b> The mirror. Four short answers become one paragraph that shows the idea from the customer's side.</figcaption>
+      </figure>
+      <figure>
+        <div class="vp"><img src="img/scrux-survey-flag.jpg" alt="A survey question starting with Would you use, flagged as a question about the future while it is typed" width="1550" height="480" loading="lazy"></div>
+        <figcaption><b>Viewport E.</b> Typing "Would you use…?" flags the question at once: it asks about the future.</figcaption>
+      </figure>
+      <figure>
+        <div class="vp"><img src="img/scrux-findings.jpg" alt="A slide from the findings deck showing every answer from 11 people on one page" width="1800" height="1174" loading="lazy"></div>
+        <figcaption><b>Viewport F.</b> From the real results folder of the dating app survey: every answer from 11 people on one page.</figcaption>
+      </figure>
     </div>
     <aside class="titleblock" aria-label="Sheet details">
-      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A7</span></span><span class="ann">Detail 7<br>Automate</span></div>
-      <div><span class="ann">Input</span><b>One answer sheet, 2 questions, the saved rules</b></div>
-      <div><span class="ann">Output</span><b>The same 4-part folder, for any idea</b></div>
-      <div><span class="ann">Status</span><b>Being built now</b></div>
+      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A5</span></span><span class="ann">Detail 5<br>Product</span></div>
+      <div><span class="ann">Steps</span><b>5, idea to findings deck</b></div>
+      <div><span class="ann">Stack</span><b>HTML/CSS/JS, Claude API, Supabase, Vercel</b></div>
+      <div><span class="ann">Output</span><b>PDF, 11-slide deck, spreadsheet</b></div>
+    </aside>
+  </article>
+
+  <article class="sheet" id="test" aria-labelledby="h-test">
+    <div class="sheet-body">
+      <p class="ann">Synthesize</p>
+      <h2 id="h-test">Testing it on a real idea</h2>
+      <p>To test the app, I ran my own idea through it: a dating app with AI built in. I planned the survey in the app and wrote three pass/fail rules on 29 Oct, before any answers came in. The survey ran from 29 Oct to 10 Nov and never mentioned the idea.</p>
+      <p>14 people answered, and 11 of them use dating apps. The results folder found three things:</p>
+      <div class="sched-wrap"><table class="sched">
+        <thead><tr><th scope="col">Finding</th><th scope="col">Evidence</th><th scope="col">What it means for the idea</th></tr></thead>
+        <tbody>
+          <tr><td>Almost half give up at the first messages</td><td>5 of 11</td><td>The #1 drop-off, and exactly where the AI would help</td></tr>
+          <tr><td>Casual users are tired of paying</td><td>5 of 6 casual users</td><td>A paid AI add-on would hit the people already angry about paywalls</td></tr>
+          <tr><td>Silence is a men's problem</td><td>5 of 6 men, 0 of 5 women</td><td>A better opener alone won't fix the other side</td></tr>
+        </tbody>
+      </table></div>
+      <p>The next step it suggested was 15-minute calls with the 3 people who left an email, plus 2–3 women from Bumble or Hinge, since no woman left one.</p>
+      <p class="note">With 14 answers, every number is a signal, not proof. The point was to see whether the app could take a founder from idea to an honest answer, and it did.</p>
+    </div>
+    <aside class="titleblock" aria-label="Sheet details">
+      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A6</span></span><span class="ann">Detail 6<br>Test</span></div>
+      <div><span class="ann">Answers</span><b>14, of them 11 app users</b></div>
+      <div><span class="ann">Rules</span><b>3, written 29 Oct</b></div>
+      <div><span class="ann">Survey</span><b>29 Oct – 10 Nov</b></div>
+    </aside>
+  </article>
+
+  <article class="sheet" id="outcome" aria-labelledby="h-outcome">
+    <div class="sheet-body">
+      <p class="ann">Synthesize</p>
+      <h2 id="h-outcome">Outcome and what I learned</h2>
+      <p>The app is live and complete for v1: from idea to findings deck, with projects saved to your account. I built it in about six weeks next to a full-time job.</p>
+      <ul class="steps">
+        <li><b>Rules beat reminders.</b> Flagging a leading question while it's typed works better than any guideline a founder would have to remember.</li>
+        <li><b>A result has to be able to say no.</b> One of my own three rules failed: nobody mentioned small talk or openers in their own words. That was the most useful result, because it told me to test the idea directly in interviews.</li>
+        <li><b>AI is best as a first draft.</b> Founders trust it more when every guess is editable and every number is marked as an estimate.</li>
+        <li><b>Shipping small and often.</b> 30+ small changes, each live the same day, taught me more than planning the whole thing up front.</li>
+      </ul>
+      <p><b>Next:</b> I'm taking what I learned into my next product, Ungatekept, an app that finds a city's hidden places, built with Next.js, Supabase and the Claude API.</p>
+    </div>
+    <aside class="titleblock" aria-label="Sheet details">
+      <div class="no"><span class="bubble"><span class="t">01</span><span class="b">A7</span></span><span class="ann">Detail 7<br>Outcome</span></div>
+      <div><span class="ann">Status</span><b>Live, v1 complete</b></div>
+      <div><span class="ann">Time</span><b>About 6 weeks</b></div>
+      <div><span class="ann">Shipped</span><b>30+ small changes</b></div>
     </aside>
   </article>
 
@@ -306,7 +317,7 @@
     <div style="display:grid;gap:18px;align-content:start">
       <figure>
         <div class="vp"><img src="img/app-skill.jpg" alt="My ux-research-helper skill in Claude: UX research helper, Ebru's method, built from my Google UX course 4 notes and my dating app survey, with the rule Fall in love with the problem, not the solution" width="1204" height="758" loading="lazy"></div>
-        <figcaption><b>Viewport H.</b> The skill, saved in my Claude account.</figcaption>
+        <figcaption><b>Viewport G.</b> The skill, saved in my Claude account.</figcaption>
       </figure>
       <div class="check" aria-label="Excerpt from my research skill">
         <p class="ann">ux-research-helper · SKILL.md</p>
