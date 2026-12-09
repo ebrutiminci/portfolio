@@ -9,7 +9,7 @@
   var board = !!wrap && !html.classList.contains('is-layout');
   var sheets = board ? Array.prototype.slice.call(wrap.querySelectorAll(':scope > .cover, :scope > .sheet')) : [];
   if (!sheets.length) board = false;
-  var KEY = 'ebru-board-v3', TIP = 'ebru-board-tip', SEEN = 'ebru-tools-seen';
+  var KEY = 'ebru-board-v3', TIP = 'ebru-board-tip', HINT = 'ebru-tools-hint-v2';
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
@@ -68,25 +68,18 @@
     store('ebru-ribbon-open', v ? null : '1');
   }
   rb.querySelector('.rb-x').addEventListener('click', function () { closed(true); });
-  reopen.addEventListener('click', function () { closed(false); store(SEEN, '1'); });
+  reopen.addEventListener('click', function () { closed(false); hintOff = true; });
   if (!load('ebru-ribbon-open')) html.classList.add('rb-closed');   // starts closed; Tools opens it
-  else store(SEEN, '1');
-  // A visitor who has never opened Tools gets a small tug on the tab after a quiet moment (twice at most per visit)
-  (function () {
-    var idle = null, left = 2;
-    function arm() {
-      clearTimeout(idle);
-      if (!left || load(SEEN)) { ['pointermove', 'scroll', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, arm); }); return; }
-      idle = setTimeout(function () {
-        if (!wide.matches || !html.classList.contains('rb-closed')) return arm();
-        left--; reopen.classList.remove('rb-nudge'); void reopen.offsetWidth; reopen.classList.add('rb-nudge');
-        arm();
-      }, left === 2 ? 4000 : 12000);
-    }
-    reopen.addEventListener('animationend', function (e) { if (e.target === reopen && e.animationName === 'rb-glow') reopen.classList.remove('rb-nudge'); });
-    ['pointermove', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, arm, { passive: true }); });
-    arm();
-  })();
+  // The closed Tools tab tugs twice, 4 s and 16 s after the page loads, on one visit only.
+  // Mouse movement doesn't postpone it, and an earlier visit that opened Tools doesn't skip it.
+  var hintOff = !!load(HINT);
+  function tug() {
+    if (hintOff || !wide.matches || !html.classList.contains('rb-closed')) return;
+    store(HINT, '1');
+    reopen.classList.remove('rb-nudge'); void reopen.offsetWidth; reopen.classList.add('rb-nudge');
+  }
+  reopen.addEventListener('animationend', function (e) { if (e.target === reopen && e.animationName === 'rb-glow') reopen.classList.remove('rb-nudge'); });
+  setTimeout(tug, 4000); setTimeout(tug, 16000);
   var prompt = rb.querySelector('.rb-prompt'), menu = rb.querySelector('.rb-lmenu'), imenu = rb.querySelector('.rb-imenu'), help = rb.querySelector('.rb-help'), lname = rb.querySelector('.rb-lname');
   function say(t, hot) { prompt.textContent = t; prompt.classList.toggle('hot', !!hot); }
   function run(c) { if (window.BP) window.BP.run(c); }
