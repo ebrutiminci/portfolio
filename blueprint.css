@@ -882,3 +882,30 @@ ul.prop-list { gap: var(--s-3); }
   .sched tr { margin-bottom: var(--s-3); padding: var(--s-3) var(--s-4); }
   .sched td:first-child, .sched td.k:first-child { padding-bottom: var(--s-2); }
 }
+
+/* ==========================================================================
+   SCALE. On desktop windows from 1200px up, the whole content is drawn at the
+   proportions of a 1920px-wide screen: 1 design px = 100vw / 1920 (max 1px).
+   So at 1280 the frame is 693px wide with 293px of air on each side, exactly
+   like the zoomed-out view. Every token keeps its 4px design value; only the
+   unit shrinks. Interface chrome (status bar, ribbon) is not scaled.
+   ========================================================================== */
+@media (min-width: 1200px) {
+  :root {
+    --u: min(1px, calc(100vw / 1920));
+    --s-1: calc(4 * var(--u)); --s-2: calc(8 * var(--u)); --s-3: calc(12 * var(--u)); --s-4: calc(16 * var(--u)); --s-5: calc(20 * var(--u));
+    --s-6: calc(24 * var(--u)); --s-7: calc(32 * var(--u)); --s-7b: calc(40 * var(--u)); --s-8: calc(48 * var(--u)); --s-9: calc(64 * var(--u));
+    --s-9b: calc(80 * var(--u)); --s-10: calc(96 * var(--u)); --s-11: calc(128 * var(--u));
+    --page-max: calc(1040 * var(--u)); --tb-w: calc(216 * var(--u));
+    --fs-1: calc(40 * var(--u)); --fs-2: calc(24 * var(--u)); --fs-3: calc(20 * var(--u)); --fs-4: calc(16 * var(--u)); --fs-5: calc(12 * var(--u));
+    --lh-display: calc(48 * var(--u)); --lh-h2: calc(32 * var(--u)); --lh-h3: calc(28 * var(--u)); --lh-body: calc(24 * var(--u)); --lh-small: calc(24 * var(--u)); --lh-caption: calc(20 * var(--u)); --lh-label: calc(16 * var(--u));
+  }
+  .cover .northarrow.mark, .northarrow.mark { width: calc(62 * var(--u)); }
+  .cover.hero { min-height: calc(540 * var(--u)); }
+  .bubble { width: calc(46 * var(--u)); height: calc(46 * var(--u)); font-size: calc(16 * var(--u)); }
+  .bubble span { font-size: calc(12 * var(--u)); }
+  .bubble .t { top: calc(6 * var(--u)); } .bubble .b { bottom: calc(6 * var(--u)); }
+  .titleblock .no { gap: var(--s-3); }
+  .crumb { padding: var(--s-2) var(--s-3); }
+  .wrap { padding-top: var(--s-9); }
+}
