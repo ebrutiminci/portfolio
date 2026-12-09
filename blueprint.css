@@ -598,11 +598,11 @@ html.has-ribbon body { padding-top: 92px; }
 .rb-menu { transform-origin: top left; transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
 .rb-help { transform-origin: top right; }
 @starting-style { .rb-menu { opacity: 0; transform: translateY(-4px) scale(0.97); } }
-/* Tools tab: a small tug after a quiet moment, until the visitor has opened it once */
+/* Tools tab: a small tug 4 s and 16 s after load, on one visit only */
 .rb-open::after { content: ""; position: absolute; inset: -1px; border: 1px solid var(--mark); border-top: 0; opacity: 0; pointer-events: none; }
 .rb-open.rb-nudge { animation: rb-tug 900ms cubic-bezier(0.23, 1, 0.32, 1); }
 .rb-open.rb-nudge::after { animation: rb-glow 1400ms cubic-bezier(0.23, 1, 0.32, 1); }
-@keyframes rb-tug { 0% { transform: translateY(0); } 18% { transform: translateY(7px); } 40% { transform: translateY(0); } 58% { transform: translateY(3px); } 76%, 100% { transform: translateY(0); } }
+@keyframes rb-tug { 0% { transform: translateY(0); } 18% { transform: translateY(10px); } 40% { transform: translateY(0); } 58% { transform: translateY(4px); } 76%, 100% { transform: translateY(0); } }
 @keyframes rb-glow { 0%, 100% { opacity: 0; } 25%, 60% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .rb-open.rb-nudge { animation: none; }
