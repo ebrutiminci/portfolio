@@ -20,6 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="space" content="teb">
 <link rel="canonical" href="https://ebrutiminci.com/teb.html">
+<link rel="alternate" hreflang="en" href="https://ebrutiminci.com/teb.html">
+<link rel="alternate" hreflang="tr" href="https://ebrutiminci.com/teb-tr.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="blueprint.css?v=38">
@@ -30,7 +32,9 @@ html,body{margin:0}*{box-sizing:border-box}img{max-width:100%}
 .zz.flip{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
 .zz.flip figure{order:2}
 .zz figure{margin:0;display:grid;gap:8px}
-.zz .vp img{display:block;width:100%;height:auto}
+.zz .vp{width:fit-content;max-width:100%;justify-self:center}
+.zz .vp img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 200px);max-height:calc(100svh - 200px)}
+.zz figcaption{justify-self:center}
 .zz-text{display:grid;gap:14px}
 .zz-text h3{font-size:1.6rem;letter-spacing:.02em}
 .zz-text .k{font:500 .74rem var(--mono);color:var(--mark);letter-spacing:.08em}
@@ -60,6 +64,7 @@ html,body{margin:0}*{box-sizing:border-box}img{max-width:100%}
       <p class="motto"><b>The goal:</b> resetting a password, seeing ATM rights by country, card details, account statements and maybe investing can all be done in the app, alone.</p>
       <div class="legend"><span class="tag on">Plan</span><span class="tag on">Research</span><span class="tag on">Synthesize</span><span class="tag on">Design</span><span class="tag">Build</span></div>
     </div>
+    <a class="cta cover-cta" href="teb-tr.html" hreflang="tr" lang="tr">Türkçe oku →</a>
   </header>
 
   <article class="sheet" aria-labelledby="c1">
@@ -72,6 +77,7 @@ html,body{margin:0}*{box-sizing:border-box}img{max-width:100%}
         <li><span class="k">02</span><b>ATM</b><span>Which ATM in which country, how much you can withdraw, what the fee is: we can't tell. I thought I'd use my card in Spain too; there was no BNP there, and I didn't know.</span></li>
         <li><span class="k">03</span><b>Opening countries</b><span>I was told you need to call from Turkey to open countries every year. I'm not sure such a rule exists. This could be done in the app.</span></li>
       </ol>
+      <p>When the app can't solve it, email, CEPTETEB and finally a branch step in. CEPTETEB is branchless anyway, so this should be easiest there.</p>
       <p>A friend's emails show the same picture. Between 27 May and 6 June 2024 they sent at least 4 separate account statement requests, each with a PDF petition, and the bank asked for the instruction to be signed in blue pen. In March 2025 it took 2 more emails and a petition to raise the daily ATM limit abroad. In the end, both requests were only solved when someone in Turkey went to a branch.</p>
       <p class="callout">Even the path inside the app today is "write a petition, sign it, upload it". One-tap tasks get stuck on wet signatures and the blue-pen rule.</p>
     </div>
