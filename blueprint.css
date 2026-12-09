@@ -25,33 +25,34 @@
 :root {
   /* spacing scale (4px base) */
   --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
-  --s-6: 24px; --s-7: 32px; --s-8: 48px; --s-9: 64px; --s-10: 96px;
+  --s-6: 24px; --s-7: 32px; --s-7b: 40px; --s-8: 48px; --s-9: 64px; --s-9b: 80px; --s-10: 96px; --s-11: 128px;
 
   /* page grid */
   --page-max: 1040px;            /* the drawing frame: same width at 1280 and 1536 */
   --page-side: max(16px, 14vw - 60px);
   --tb-w: 216px;                 /* title block column */
-  --pad: var(--s-8);             /* inner padding of every framed box (cover, sheet, glance) */
-  --gutter: var(--s-6);          /* between equal items: plates, quotes, cards */
-  --gutter-wide: var(--s-8);     /* between text and a figure side by side */
-  --cell: var(--s-4);            /* padding inside table cells and list cells */
-  --section: var(--s-10);        /* between top-level blocks on a page */
+  --pad: var(--s-9);             /* 64: inner padding of every framed box (cover, sheet, glance) */
+  --gutter: var(--s-7);          /* 32: between equal items: plates, quotes, cards */
+  --gutter-wide: var(--s-9);     /* 64: between text and a figure side by side */
+  --cell: var(--s-5);            /* 20: padding inside table cells and list cells */
+  --section: var(--s-11);        /* 128: between top-level blocks on a page */
 
   /* vertical rhythm inside a block */
   --flow-tight: var(--s-2);      /* label → its heading */
   --flow-text: var(--s-4);       /* heading → text, text → text */
-  --flow-block: var(--s-7);      /* anything → table, figure, list, button */
+  --flow-block: var(--s-7b);     /* 40: anything → table, figure, list, button */
 
   /* type scale: exactly 5 sizes for all content text */
-  --fs-1: clamp(2.25rem, 4.8vw, 3.375rem); /* 36 → 54  display: page title, big numbers */
-  --fs-2: 1.75rem;               /* 28  heading: sheet titles, key figures */
+  --fs-1: 2.5rem;                /* 40  display: page title, big numbers (32 on phones) */
+  --fs-2: 1.5rem;                /* 24  heading: sheet titles, key figures */
   --fs-3: 1.25rem;               /* 20  subheading: sub-sections, cover intro, subtitle */
-  --fs-4: 1.0625rem;             /* 17  body: running text, tables, lists, buttons */
-  --fs-5: 0.8125rem;             /* 13  small: mono labels, captions, notes, title block */
+  --fs-4: 1rem;                  /* 16  body: running text, tables, lists, buttons */
+  --fs-5: 0.75rem;               /* 12  small: mono labels, captions, notes, title block */
   /* role names, mapped onto the 5 sizes */
   --fs-display: var(--fs-1); --fs-h2: var(--fs-2); --fs-h3: var(--fs-3); --fs-lede: var(--fs-3);
   --fs-body: var(--fs-4); --fs-small: var(--fs-4); --fs-caption: var(--fs-5); --fs-label: var(--fs-5);
-  --lh-display: 1.08; --lh-h2: 1.15; --lh-h3: 1.25; --lh-body: 1.6; --lh-small: 1.5; --lh-caption: 1.45;
+  /* line heights, all landing on a 4px step: 40/48, 24/32, 20/28, 16/24, 12/20 */
+  --lh-display: 3rem; --lh-h2: 2rem; --lh-h3: 1.75rem; --lh-body: 1.5rem; --lh-small: 1.5rem; --lh-caption: 1.25rem; --lh-label: 1rem;
 }
 html { background: var(--ground); }
 body {
@@ -701,10 +702,10 @@ html.rb-closed.has-ribbon body { padding-top: 0; }
    ========================================================================== */
 
 /* 1. Page frame: one width, one set of side margins */
-.wrap { width: min(var(--page-max), calc(100% - 2 * var(--page-side))); max-width: none; padding: var(--s-8) 0 0; gap: var(--section); }
-@media (max-width: 699px) { .wrap { width: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-top: var(--s-6); gap: var(--s-9); } }
-.wrap > .crumb + * { margin-top: calc(var(--s-8) - var(--section)); }
-@media (max-width: 699px) { .wrap > .crumb + * { margin-top: calc(var(--s-6) - var(--s-9)); } }
+.wrap { width: min(var(--page-max), calc(100% - 2 * var(--page-side))); max-width: none; padding: var(--s-9) 0 0; gap: var(--section); }
+@media (max-width: 699px) { .wrap { width: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-top: var(--s-6); gap: var(--s-9b); } }
+.wrap > .crumb + * { margin-top: calc(var(--s-9) - var(--section)); }
+@media (max-width: 699px) { .wrap > .crumb + * { margin-top: calc(var(--s-6) - var(--s-9b)); } }
 
 /* 2. Framed boxes share one padding, so their content starts on one line */
 .sheet { grid-template-columns: minmax(0, 1fr) var(--tb-w); }
@@ -714,7 +715,7 @@ html.rb-closed.has-ribbon body { padding-top: 0; }
 .titleblock > div { padding: var(--s-4); gap: var(--s-1); }
 .titleblock b { font-size: var(--fs-caption); line-height: var(--lh-caption); }
 @media (max-width: 780px) {
-  :root { --pad: var(--s-5); }
+  :root { --pad: var(--s-6); }
   .sheet { grid-template-columns: 1fr; }
   .titleblock > div { padding: var(--s-3) var(--s-4); }
 }
@@ -770,10 +771,10 @@ figcaption, .st-cell figcaption, .note, .quotes cite { font-size: var(--fs-capti
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 .legend { gap: var(--s-2) var(--s-4); }
 figure { gap: var(--s-2); }
-@media (max-width: 780px) { :root { --gutter: var(--s-4); --gutter-wide: var(--s-6); --cell: var(--s-3); } }
+@media (max-width: 780px) { :root { --gutter: var(--s-4); --gutter-wide: var(--s-7); --cell: var(--s-4); --fs-1: 2rem; --lh-display: 2.5rem; --flow-block: var(--s-7); } }
 
 /* 7. About block: same rhythm, columns on the gutter */
-.about { gap: var(--gutter-wide); padding-top: var(--s-8); }
+.about { gap: var(--gutter-wide); padding-top: var(--s-9); }
 .about ul { gap: var(--s-3); }
 .about li { grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-3); }
 
@@ -815,3 +816,16 @@ body, .motto, .links, .cta, .sched, .sched td, .tally li, .quotes p, .timeline b
   .sched td.k:first-child, .sched td.k { font-size: var(--fs-5); }
   .sched td[data-label]:not(:first-child)::before { font-size: var(--fs-5); }
 }
+
+/* Line heights for the 5 sizes, every one a multiple of 4px */
+.cover h1, html.is-layout .cover h1, .stat strong { line-height: var(--lh-display); }
+.sheet h2, html.is-layout .sheet h2, html:not(.is-layout) .sheet h2, .about h2, .glance h2, .findings strong { line-height: var(--lh-h2); }
+.sheet-body h3, .st-row h3, .zz-text h3, .cover .lede, .cover h1 small { line-height: var(--lh-h3); }
+.sched, .tally li, .quotes p, .timeline span:last-child, .moments span, .pipeline span:last-child, .findings span, .about li > span:last-child, .motto, .st-credit { line-height: var(--lh-body); }
+.timeline b, .pipeline b, .moments b { line-height: var(--lh-body); }
+.ann, .titleblock, .titleblock b, figcaption, .st-cell figcaption, .note, .quotes cite, .zz dt { line-height: var(--lh-caption); }
+.cover h1 small { margin-top: var(--s-2); }
+.moments .k, .timeline .k, .pipeline .k, .flag, .sched th, .sched td.k, .crumb, .crumb a, .zz-text .k, .zz dt, .tally b, .glance-row a { line-height: var(--lh-label); }
+@media (max-width: 759px) { .sched td.k, .sched td.k:first-child { line-height: var(--lh-label); } }
+/* Cover intro reads as body text: lighter on the dark ground */
+.cover .lede { font-size: var(--fs-4); line-height: var(--lh-body); }
