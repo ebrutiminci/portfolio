@@ -978,3 +978,12 @@ ul.prop-list { gap: var(--s-3); }
    frames while scrolling; the status bar's Model tab is the way home from anywhere. */
 .crumb { position: static; }
 @media (max-width: 699px) { .wrap > .cover:has(+ .legend) { margin-bottom: calc(var(--s-4) - var(--s-9b)); } }
+
+/* Language switch (cover button slot on bilingual pages): EN / TR segments,
+   current language filled amber, the other outlined. Same slot as "Try it live". */
+.lang { display: inline-flex; justify-self: start; outline: 1.5px solid var(--mark); outline-offset: -1.5px; }
+.lang a { font: 600 var(--fs-4)/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; padding: var(--s-3) var(--s-4); color: var(--mark); text-decoration: none; }
+.lang a + a { box-shadow: inset 1.5px 0 0 var(--mark); }
+.lang a[aria-current] { background: var(--mark); color: var(--mark-ink); }
+.lang a:not([aria-current]):hover { background: rgba(255, 200, 70, 0.16); color: var(--mark); }
+.lang a:focus-visible { outline: 2px dashed var(--mark); outline-offset: 2px; }
