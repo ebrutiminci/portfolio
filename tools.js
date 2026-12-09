@@ -58,7 +58,7 @@
     panel('View', btn('zoom', 'Zoom', 'Z', '', true) + btn('grid', 'Grid', '', ' on', true)) +
     panel('Help', '<span class="rb-drop">' + btn('help', 'Help', 'F1', '', true) + HELP + '</span>') +
     panel('Command', '<p class="rb-prompt" aria-live="polite"></p>', 'rb-cmdp') +
-    '<button type="button" class="rb-x" title="Close the toolbar" aria-label="Close the toolbar">×</button>';
+    '<button type="button" class="rb-x" title="Close the toolbar" aria-label="Close the toolbar">Tools ▴</button>';
   document.body.appendChild(rb);
   var reopen = document.createElement('button');
   reopen.type = 'button'; reopen.className = 'rb-open'; reopen.textContent = 'Tools ▾'; reopen.title = 'Show the toolbar';
