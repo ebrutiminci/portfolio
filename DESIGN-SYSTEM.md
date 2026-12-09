@@ -3,7 +3,7 @@
 All tokens live at the top of `blueprint.css`; the "DESIGN SYSTEM LAYER" at the end applies them. Colours, fonts and linework are the blueprint identity and are not part of this system.
 
 ## Grid
-- Page frame: `--page-max` 1040px, the same at 1280 and 1536 wide. Side margin `--page-side`.
+- Page frame: `--page-max` 928px on laptop windows (up to 1439 wide), 1040px from 1440 up, so the frame always has wide margins around it. Side margin `--page-side`.
 - Sheet = text column + title block (`--tb-w` 216px).
 - Framed boxes (cover, sheet, glance) all use `--pad` (64px, 24px on phones), so their content starts on one vertical line.
 - **One right edge:** in a sheet, paragraphs, lists, tables, timelines and figures all end on the same line. On the cover, the title and text end on that same line; the space to the right belongs to the mark (top) and the cover button (bottom).

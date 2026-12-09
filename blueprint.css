@@ -829,3 +829,6 @@ body, .motto, .links, .cta, .sched, .sched td, .tally li, .quotes p, .timeline b
 @media (max-width: 759px) { .sched td.k, .sched td.k:first-child { line-height: var(--lh-label); } }
 /* Cover intro reads as body text: lighter on the dark ground */
 .cover .lede { font-size: var(--fs-4); line-height: var(--lh-body); }
+/* Page frame keeps wide margins around it, like the zoomed-out view:
+   928 on laptop windows (1280–1439), 1040 from 1440 up. The text column stays ~66 characters. */
+@media (min-width: 700px) and (max-width: 1439px) { :root { --page-max: 928px; } }
