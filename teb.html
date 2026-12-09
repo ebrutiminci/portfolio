@@ -32,7 +32,9 @@ html,body{margin:0}*{box-sizing:border-box}img{max-width:100%}
 .zz.flip{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
 .zz.flip figure{order:2}
 .zz figure{margin:0;display:grid;gap:8px}
-.zz .vp img{display:block;width:100%;height:auto}
+.zz .vp{width:fit-content;max-width:100%;justify-self:center}
+.zz .vp img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 200px);max-height:calc(100svh - 200px)}
+.zz figcaption{justify-self:center}
 .zz-text{display:grid;gap:14px}
 .zz-text h3{font-size:1.6rem;letter-spacing:.02em}
 .zz-text .k{font:500 .74rem var(--mono);color:var(--mark);letter-spacing:.08em}
