@@ -21,17 +21,16 @@ All tokens live at the top of `blueprint.css`; the "DESIGN SYSTEM LAYER" at the 
 | Text beside a figure | `--gutter-wide` | 48 (24 phone) |
 | Table / list cell padding | `--cell` | 16 (12 phone) |
 
-## Type ladder
-| Level | Token | Size |
-|---|---|---|
-| Display (h1) | `--fs-display` | 36 → 54 |
-| Sheet title (h2) | `--fs-h2` | 28 (home: up to 36, condensed face) |
-| Sub-section (h3) | `--fs-h3` | 22 |
-| Lede | `--fs-lede` | 18 |
-| Body | `--fs-body` | 17 |
-| Small (tables, list text) | `--fs-small` | 15 |
-| Caption / note | `--fs-caption` | 13 |
-| Mono label | `--fs-label` | 12 |
+## Type: 5 sizes only
+| Level | Token | Size | Used for |
+|---|---|---|---|
+| 1 Display | `--fs-1` | 36 → 54 | Page title, big numbers |
+| 2 Heading | `--fs-2` | 28 | Sheet titles, key figures |
+| 3 Subheading | `--fs-3` | 20 | Sub-sections, cover intro, subtitle |
+| 4 Body | `--fs-4` | 17 | Running text, tables, lists, buttons |
+| 5 Small | `--fs-5` | 13 | Mono labels, captions, notes, title block |
+
+Hierarchy inside a level comes from weight, case and colour (mono vs sans, white vs soft blue), never from a sixth size. Interface chrome (status bar, ribbon, command line) and drawings (phone wireframe, loop diagram) are outside this scale.
 
 ## Fixed positions
 - Cover mark: top-right corner of the cover's padding box.
