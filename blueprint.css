@@ -918,3 +918,11 @@ ul.prop-list { gap: var(--s-3); }
 }
 /* Home: the layer legend belongs to the cover box: one unit, 16 under it */
 .wrap > .cover:has(+ .legend) { margin-bottom: calc(var(--s-4) - var(--section)); }
+
+/* Sheet head row: the first legend (phase tags) sits in the same band as the
+   title block's first row (bubble + sheet no.), so both share its divider line. */
+:root { --tb-row: calc(2 * var(--s-4) + 46px); }
+@media (min-width: 1200px) { :root { --tb-row: calc(2 * var(--s-4) + 46 * var(--u)); } }
+@media (min-width: 781px) {
+  .sheet-body > .legend:first-child { min-height: var(--tb-row); margin-top: calc(-1 * var(--pad)); }
+}
