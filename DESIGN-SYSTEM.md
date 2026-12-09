@@ -103,7 +103,7 @@ One pattern, four variants (same purpose: a set of short parallel facts; same be
 | Variant | Columns | Cell anatomy |
 |---|---|---|
 | timeline | 3 | key (`.k`) · title (`b`) · text |
-| moments | 5 | key · title · short text (≤ 4 words) |
+| moments | 5, laid out 3 + 2 on desktop (6-col grid, spans 2 and 3) | key · title · short text (≤ 4 words) |
 | pipeline | 4 | key · title · text, with → between cells |
 | findings | 3 | big number (`strong`, `--fs-2`) · text |
 - **Tokens:** `--cell`, `--fs-4`, `--fs-5`; dashed `--line-faint` dividers.
@@ -124,10 +124,14 @@ One pattern, four variants (same purpose: a set of short parallel facts; same be
 ### Tag (`.tag`) · atom
 Two patterns that look alike but have different purposes:
 - **Process tag (in a sheet or cover):** status. Filled = done in this project, outline = not done.
-- **Legend tag (home page, `.legend` row):** the key that explains them, and a filter (click to isolate a layer).
+- **Legend tag (home page, `.legend` row):** the key that explains them, and a filter (click to isolate a layer). The row ends with a swatch key (`.key`: filled square = done on that project, outlined = not part of it), right-aligned on desktop.
 
 ### Back link (`.crumb`) · molecule
-- **Purpose:** the way home from every detail page. 64px above the cover, sticky while scrolling.
+- **Purpose:** the way home from every detail page. 64px above the cover. Not sticky: it stays at the top so it never crosses the sheet frames. Anywhere else, the status bar's Model tab goes home.
+
+### Status bar (`.statusbar`) · organism
+- **Desktop:** tabs on the left, MODEL/PAPER + grid toggle, then the command line docked at the right end (`--cmd-w`: 400 on ≥1200, 200 below, 120 on 760–959). It never floats over the reading area; its suggestion list opens upward only while typing.
+- **Phones:** tabs are ≥44px targets at `--fs-4` with dividers; the strip scrolls sideways under the sticky ⌘ and # buttons and opens with the current tab in view.
 
 ### Figure (`figure` + `.vp`) · molecule
 - **Anatomy:** viewport frame (white 1.5px edge) + caption (`figcaption`: **Viewport N.** + one sentence). Caption 8px under the image.
@@ -142,4 +146,4 @@ Two patterns that look alike but have different purposes:
 4. **Add a line to the changelog below** with every change to this file.
 
 ## Changelog
-- **2026-12-09** · v1: tokens, page grid, one right edge (PR 54) · 5 type sizes (PR 55) · 4px type and more negative space (PR 56) · narrower frame on laptops (PR 58) · Gestalt grouping (PR 60) · cover intro on the text edge (PR 61) · colour tokens for the chrome palette, last off-grid spacing moved onto the 4px scale, component specs (PR 62) · whole content drawn at 1920 proportions on desktop, 1 design px = 100vw/1920 (PR 63) · drawing grid and floating command line follow the scale (PR 64) · scale 1600 instead of 1920; home legend attached 16 under the cover (PR 65) · sheet head row: the first phase-tag row shares the title block's first row band (--tb-row = 2×s-4 + bubble), tags centred on the bubble, from 781px up (PR 67) · plates side by side: equal height via aspect-ratio widths, images align top and bottom (this change).
+- **2026-12-09** · v1: tokens, page grid, one right edge (PR 54) · 5 type sizes (PR 55) · 4px type and more negative space (PR 56) · narrower frame on laptops (PR 58) · Gestalt grouping (PR 60) · cover intro on the text edge (PR 61) · colour tokens for the chrome palette, last off-grid spacing moved onto the 4px scale, component specs (PR 62) · whole content drawn at 1920 proportions on desktop, 1 design px = 100vw/1920 (PR 63) · drawing grid and floating command line follow the scale (PR 64) · scale 1600 instead of 1920; home legend attached 16 under the cover (PR 65) · sheet head row: the first phase-tag row shares the title block's first row band (--tb-row = 2×s-4 + bubble), tags centred on the bubble, from 781px up (PR 67) · plates side by side: equal height via aspect-ratio widths, images align top and bottom (PR 68) · critique 4–8: legend swatch key, moments 3 + 2, command line docked in the status bar, phone tab bar ≥44px and scrollable, back link not sticky; phone cover–legend gap fixed to 16 (this change).
