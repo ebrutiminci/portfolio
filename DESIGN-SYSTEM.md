@@ -40,7 +40,7 @@ Three tiers. Components use semantic tokens, never raw values.
 ---
 
 ## 2. Scale
-Every value above is a **design px**. On desktop windows from 1200px up, 1 design px = `100vw / 1920` (never more than 1px), so the page always has the proportions of a 1920-wide screen: at 1280 the 1040 frame draws 693px wide with 293px of air on each side, like the zoomed-out view. Below 1200px and on phones, 1 design px = 1px. Interface chrome (status bar, ribbon) is never scaled.
+Every value above is a **design px**. On desktop windows from 1200px up, 1 design px = `100vw / 1600` (never more than 1px), so the page always has the proportions of a 1600-wide screen: at 1280 the 1040 frame draws 832px wide with 224px of air on each side. Below 1200px and on phones, 1 design px = 1px. Interface chrome (status bar, ribbon) is never scaled.
 
 ## 2b. Grid
 - **Frame:** `--page-max` wide, centred, always with wide margins around it.
@@ -140,4 +140,4 @@ Two patterns that look alike but have different purposes:
 4. **Add a line to the changelog below** with every change to this file.
 
 ## Changelog
-- **2026-12-09** · v1: tokens, page grid, one right edge (PR 54) · 5 type sizes (PR 55) · 4px type and more negative space (PR 56) · narrower frame on laptops (PR 58) · Gestalt grouping (PR 60) · cover intro on the text edge (PR 61) · colour tokens for the chrome palette, last off-grid spacing moved onto the 4px scale, component specs (PR 62) · whole content drawn at 1920 proportions on desktop, 1 design px = 100vw/1920 (PR 63) · drawing grid and floating command line follow the scale (this change).
+- **2026-12-09** · v1: tokens, page grid, one right edge (PR 54) · 5 type sizes (PR 55) · 4px type and more negative space (PR 56) · narrower frame on laptops (PR 58) · Gestalt grouping (PR 60) · cover intro on the text edge (PR 61) · colour tokens for the chrome palette, last off-grid spacing moved onto the 4px scale, component specs (PR 62) · whole content drawn at 1920 proportions on desktop, 1 design px = 100vw/1920 (PR 63) · drawing grid and floating command line follow the scale (PR 64) · scale 1600 instead of 1920; home legend attached 16 under the cover (this change).
