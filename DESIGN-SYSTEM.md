@@ -96,6 +96,7 @@ Named by structure, not content. Purpose and behaviour decide identity, not look
 - **Purpose:** the sheet's metadata, like the corner of a drawing.
 - **Anatomy:** number bubble + sheet label, then 2–4 rows of label (`.ann`) + value (`b`). Values ≤ 40 characters.
 - **Tokens:** `--tb-w`, `--cell`, `--fs-5`.
+- **Head row:** the first row (bubble + label) is `--tb-row` tall. On a sheet whose body opens with phase tags (`.legend`), the tags sit in that same band, centred on the bubble, so the row's divider runs across the whole sheet (781px and up; stacked on phones).
 
 ### Cell grid (`.timeline`, `.moments`, `.pipeline`, `.findings`) · molecule
 One pattern, four variants (same purpose: a set of short parallel facts; same behaviour: cells side by side, stacked on phones).
@@ -140,4 +141,4 @@ Two patterns that look alike but have different purposes:
 4. **Add a line to the changelog below** with every change to this file.
 
 ## Changelog
-- **2026-12-09** · v1: tokens, page grid, one right edge (PR 54) · 5 type sizes (PR 55) · 4px type and more negative space (PR 56) · narrower frame on laptops (PR 58) · Gestalt grouping (PR 60) · cover intro on the text edge (PR 61) · colour tokens for the chrome palette, last off-grid spacing moved onto the 4px scale, component specs (PR 62) · whole content drawn at 1920 proportions on desktop, 1 design px = 100vw/1920 (PR 63) · drawing grid and floating command line follow the scale (PR 64) · scale 1600 instead of 1920; home legend attached 16 under the cover (this change).
+- **2026-12-09** · v1: tokens, page grid, one right edge (PR 54) · 5 type sizes (PR 55) · 4px type and more negative space (PR 56) · narrower frame on laptops (PR 58) · Gestalt grouping (PR 60) · cover intro on the text edge (PR 61) · colour tokens for the chrome palette, last off-grid spacing moved onto the 4px scale, component specs (PR 62) · whole content drawn at 1920 proportions on desktop, 1 design px = 100vw/1920 (PR 63) · drawing grid and floating command line follow the scale (PR 64) · scale 1600 instead of 1920; home legend attached 16 under the cover (PR 65) · sheet head row: the first phase-tag row shares the title block's first row band (--tb-row = 2×s-4 + bubble), tags centred on the bubble, from 781px up (this change).
