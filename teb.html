@@ -27,20 +27,20 @@
 <link rel="stylesheet" href="blueprint.css?v=40">
 <style>
 html,body{margin:0}*{box-sizing:border-box}img{max-width:100%}
-.zz{--phw:min(300px,calc((100vh - 200px) * .462));display:grid;grid-template-columns:minmax(0,var(--phw)) minmax(0,1fr);gap:20px 40px;align-items:center;padding:28px 0;border-top:1px dashed var(--line-faint)}
+.zz{--phw:min(300px,calc((100vh - 200px) * .462));display:grid;grid-template-columns:minmax(0,var(--phw)) minmax(0,1fr);gap:var(--s-6) var(--gutter-wide);align-items:center;padding:var(--s-8) 0;border-top:1px dashed var(--line-faint)}
 .zz:first-of-type{border-top:0}
+.sheet-body>.zz+.zz{margin-top:0}
 .zz.flip{grid-template-columns:minmax(0,1fr) minmax(0,var(--phw))}
 .zz.flip figure{order:2}
-.zz figure{margin:0;display:grid;gap:8px}
+.zz figure{margin:0;display:grid;gap:var(--s-2)}
 .zz .vp img{display:block;width:100%;height:auto}
-.zz-text{display:grid;gap:14px}
-.zz-text h3{font-size:1.6rem;letter-spacing:.02em}
-.zz-text .k{font:500 .74rem var(--mono);color:var(--mark);letter-spacing:.08em}
-.zz dl{margin:0;display:grid;gap:12px}
-.zz dt{font:500 .74rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--text-soft)}
+.zz-text{display:grid;gap:var(--flow-text)}
+.zz-text h3{letter-spacing:.02em}
+.zz-text .k{font:500 var(--fs-label) var(--mono);color:var(--mark);letter-spacing:.08em}
+.zz dl{margin:0;display:grid;gap:var(--s-3)}
+.zz dt{font:500 var(--fs-label)/1.3 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--text-soft)}
 .zz dd{margin:2px 0 0}
 .zz dd.risk{color:var(--text-soft)}
-.sheet-body p,.sheet-body .steps,.sheet-body .callout{max-width:none}
 @media (max-width:780px){
   .zz,.zz.flip{grid-template-columns:minmax(0,1fr)}
   .zz figure,.zz.flip figure{order:0;max-width:280px}
@@ -229,7 +229,7 @@ html,body{margin:0}*{box-sizing:border-box}img{max-width:100%}
   </article>
 
   <section class="about" aria-labelledby="src">
-    <div style="display:grid;gap:14px">
+    <div class="stack">
       <p class="ann">General notes</p>
       <h2 id="src">Sources and limits</h2>
       <p>My own story is one data point, so I checked it against a friend's emails and 4 public complaints before designing. Personal data in the emails is hidden. This is a personal concept, not affiliated with TEB.</p>
