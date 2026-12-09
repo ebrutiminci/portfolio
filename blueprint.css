@@ -909,3 +909,10 @@ ul.prop-list { gap: var(--s-3); }
   .crumb { padding: var(--s-2) var(--s-3); }
   .wrap { padding-top: var(--s-9); }
 }
+/* Critique fixes for the scaled desktop view */
+@media (min-width: 1200px) {
+  /* the drawing grid scales with the drawing, like the zoomed-out view */
+  body { background-size: calc(120 * var(--u)) calc(120 * var(--u)), calc(120 * var(--u)) calc(120 * var(--u)), calc(24 * var(--u)) calc(24 * var(--u)), calc(24 * var(--u)) calc(24 * var(--u)); }
+  /* floating command line no wider than the text column */
+  .sb-cmd { width: min(calc(560 * var(--u)), calc(100% - 32px)); }
+}
