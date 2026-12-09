@@ -632,3 +632,5 @@ html.rb-closed.has-ribbon body { padding-top: 0; }
 
 /* Cover call-to-action: bottom right of the cover on wide screens */
 @media (min-width: 760px) { .cover .cover-cta { position: absolute; right: 48px; bottom: 33.5px; max-width: none; } }
+/* More breathing room on the sides on laptop-size windows */
+@media (min-width: 700px) { .wrap { width: min(1180px, calc(100% - 2 * max(16px, 14vw - 60px))); padding-left: 0; padding-right: 0; } }
