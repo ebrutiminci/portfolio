@@ -15,9 +15,7 @@ All tokens live at the top of `blueprint.css`; the "DESIGN SYSTEM LAYER" at the 
 |---|---|---|---|
 | Between page blocks | `--section` | 128 | 80 |
 | Inner padding of framed boxes | `--pad` | 64 | 24 |
-| Label → heading | `--flow-tight` | 8 | 8 |
-| Heading → text, text → text | `--flow-text` | 16 | 16 |
-| Anything → table, figure, list, button | `--flow-block` | 40 | 32 |
+| Inside a block | see Grouping below | | |
 | Equal items (plates, quotes) | `--gutter` | 32 | 16 |
 | Text beside a figure | `--gutter-wide` | 64 | 32 |
 | Table / list cell padding | `--cell` | 20 | 16 |
@@ -32,6 +30,20 @@ All tokens live at the top of `blueprint.css`; the "DESIGN SYSTEM LAYER" at the 
 | 5 Small | `--fs-5` | 12/20 (labels 12/16) | Mono labels, captions, notes, title block |
 
 Hierarchy inside a level comes from weight, case and colour, never from a sixth size. Interface chrome (status bar, ribbon, command line) and drawings (phone wireframe, loop diagram) are outside this scale.
+
+## Grouping (Gestalt proximity)
+Space says what belongs together. Read a block as groups, then set the gap by how strongly two things belong together: the closer, the more they are one unit. Never use one gap for everything.
+
+| Relation | Gap | Example |
+|---|---|---|
+| One unit | 8 | Button + the note under it, eyebrow label + its title, figure + caption, two notes in a row |
+| One thought | 16 | Title + its text, paragraph + paragraph |
+| Explained by | 24 | Paragraph + the table / figure / list it introduces; evidence + evidence (table + chart) |
+| Metadata | 24 | Process tags (Plan · Research …) above a title: related to it, but not part of it |
+| Next group | 40 | A new group of content starts (e.g. a paragraph after a table) |
+| Action | 48 | The action group (buttons + their note) stands apart from the content |
+
+Example, a home sheet: tags ·24· **title** ·16· paragraph ·24· table ··48·· button ·8· note.
 
 ## Fixed positions
 - Cover mark: top-right corner of the cover's padding box.
