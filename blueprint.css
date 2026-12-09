@@ -833,3 +833,25 @@ body, .motto, .links, .cta, .sched, .sched td, .tally li, .quotes p, .timeline b
 /* Page frame keeps wide margins around it, like the zoomed-out view:
    928 on laptop windows (1280–1439), 1040 from 1440 up. The text column stays ~66 characters. */
 @media (min-width: 700px) and (max-width: 1439px) { :root { --page-max: 928px; } }
+
+/* ==========================================================================
+   GROUPING (Gestalt proximity). Space tells what belongs together:
+   the closer two things are, the more they are one unit.
+     8   one unit         button + its note, label + its heading, figure + caption
+     16  one thought      heading + its text, text + text
+     24  explained by     text + the table/figure/list it introduces; evidence + evidence
+     24  metadata         process tags above a title (related, but not the title)
+     40  next group       a new group of content starts
+     48  action           the action group (buttons) stands apart from the content
+   ========================================================================== */
+:root { --g-unit: var(--s-2); --g-thought: var(--s-4); --g-explain: var(--s-6); --g-meta: var(--s-6); --g-next: var(--s-7b); --g-action: var(--s-8); }
+:is(.sheet-body, .stack, .glance-head) > * + * { margin-top: var(--g-next); }
+:is(.sheet-body, .stack, .glance-head) > .ann + :is(h1, h2, h3) { margin-top: var(--g-unit); }
+:is(.sheet-body, .stack, .glance-head) > .legend + :is(h1, h2, h3) { margin-top: var(--g-meta); }
+:is(.sheet-body, .stack, .glance-head) > :is(h1, h2, h3) + * { margin-top: var(--g-thought); }
+:is(.sheet-body, .stack, .glance-head) > :is(p, .steps, .callout):not(.note, .ann) + :is(p, .steps, .callout):not(.note, .ann) { margin-top: var(--g-thought); }
+:is(.sheet-body, .stack, .glance-head) > :is(p, .steps, .callout):not(.note, .ann) + :not(p, .steps, .callout, .note, .ann, h1, h2, h3, .cta, .actions) { margin-top: var(--g-explain); }
+:is(.sheet-body, .stack) > :is(figure, .plates, .sched-wrap, .timeline, .moments, .pipeline, .findings, .dim, .check, .quotes, .tally) + :is(figure, .plates, .sched-wrap, .timeline, .moments, .pipeline, .findings, .dim, .check, .quotes, .tally) { margin-top: var(--g-explain); }
+:is(.sheet-body, .stack, .glance-head) > * + :is(.cta, .actions) { margin-top: var(--g-action); }
+:is(.sheet-body, .stack) > * + .note { margin-top: var(--g-unit); }
+.moments li { padding: var(--s-4); }
