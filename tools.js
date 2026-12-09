@@ -9,7 +9,7 @@
   var board = !!wrap && !html.classList.contains('is-layout');
   var sheets = board ? Array.prototype.slice.call(wrap.querySelectorAll(':scope > .cover, :scope > .sheet')) : [];
   if (!sheets.length) board = false;
-  var KEY = 'ebru-board-v3', TIP = 'ebru-board-tip';
+  var KEY = 'ebru-board-v3', TIP = 'ebru-board-tip', SEEN = 'ebru-tools-seen';
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
@@ -29,7 +29,7 @@
     ['select', 'Select', 'Esc', 'SELECT  Sheets work as normal: open links, read, scroll.'],
     ['move', 'Move', 'M', 'MOVE  Drag a sheet. Sheets can overlap; the one you pick comes to the front.'],
     ['stretch', 'Stretch', 'S', 'STRETCH  Drag a corner grip. The sheet reflows like a phone or a tablet screen.'],
-    ['rotate', 'Rotate', 'RO', 'ROTATE  Drag a corner grip to turn the sheet around that corner, or drag the sheet to turn it around its centre. 15° snaps, Shift for free.'],
+    ['rotate', 'Rotate', 'RO', 'ROTATE  Click a sheet, or click a corner to use it as the base point.'],
     ['mirror', 'Mirror', 'MI', 'MIRROR  Select a sheet, then pick two points for the mirror line. Enter flips it in place.']
   ];
   function svg(k) { return '<svg viewBox="0 0 20 20" aria-hidden="true">' + ICON[k] + '</svg>'; }
@@ -40,7 +40,7 @@
   ICON.bulb = '<path d="M7 13.5a5 5 0 1 1 6 0V15H7z"/><path d="M7.5 17h5"/>';
   function panel(label, body, cls) { return '<section class="rb-panel' + (cls ? ' ' + cls : '') + '"><div class="rb-body">' + body + '</div><h6>' + label + '</h6></section>'; }
   var HELP = '<span class="rb-menu rb-help" hidden>' +
-      (board ? '<p><b>Grips</b> Hover a sheet: blue squares sit on its corners. Drag one to stretch. Click one so it turns red, then <kbd>Enter</kbd> cycles Stretch, Move, Rotate, Mirror. Click to place, <kbd>Esc</kbd> to cancel.</p><p><b>Mirror</b> Select a sheet, then click two points for the mirror line (15° snaps, <kbd>Shift</kbd> for free). <kbd>Enter</kbd> flips it in place.</p>' +
+      (board ? '<p><b>Grips</b> Hover a sheet: blue squares sit on its corners. Drag one to stretch. Click one so it turns red, then <kbd>Enter</kbd> cycles Stretch, Move, Rotate, Mirror. Click to place, <kbd>Esc</kbd> to cancel.</p><p><b>Rotate</b> As in AutoCAD with Reference: pick a base point (corners snap), then a reference point. Move the mouse and the reference turns toward it, the base point stays put. <kbd>Enter</kbd> skips the reference and rotates by angle.</p><p><b>Mirror</b> Select a sheet, then click two points for the mirror line (15° snaps, <kbd>Shift</kbd> for free). <kbd>Enter</kbd> flips it in place.</p>' +
       '<p><b>Modify</b> Move <kbd>M</kbd>, Stretch <kbd>S</kbd>, Rotate <kbd>RO</kbd>, Mirror <kbd>MI</kbd>. Restore puts every sheet back. Your layout is saved in this browser.</p>' : '') +
       '<p><b>Layers</b> Each sheet is drawn on the steps of my method. Pick one to isolate it; Layuniso shows all again.</p>' +
       '<p><b>View</b> Zoom enlarges the drawing nearest the centre. Grid turns the blueprint grid on and off.</p>' +
@@ -54,7 +54,7 @@
       btn('stretch', 'Stretch', 'S') + btn('select', 'Select', 'Esc') + btn('restore', 'Restore', '', ' rb-restore'), 'rb-mod') : '') +
     panel('Layers', '<span class="rb-drop"><button type="button" class="rb-layer" data-k="layiso" title="Isolate one layer">' + svg('bulb') +
       '<i class="rb-sw"></i><span class="rb-lname">All layers</span><em>▾</em></button><span class="rb-menu rb-lmenu" hidden></span></span>' +
-      '<span class="rb-row">' + btn('layiso', 'Layiso', '') + btn('layuniso', 'Layuniso', '') + '</span>', 'rb-lay') +
+      '<span class="rb-row"><span class="rb-drop">' + btn('layiso', 'Layiso', '') + '<span class="rb-menu rb-imenu" hidden></span></span>' + btn('layuniso', 'Layuniso', '') + '</span>', 'rb-lay') +
     panel('View', btn('zoom', 'Zoom', 'Z', '', true) + btn('grid', 'Grid', '', ' on', true)) +
     panel('Help', '<span class="rb-drop">' + btn('help', 'Help', 'F1', '', true) + HELP + '</span>') +
     panel('Command', '<p class="rb-prompt" aria-live="polite"></p>', 'rb-cmdp') +
@@ -68,30 +68,54 @@
     store('ebru-ribbon-open', v ? null : '1');
   }
   rb.querySelector('.rb-x').addEventListener('click', function () { closed(true); });
-  reopen.addEventListener('click', function () { closed(false); });
+  reopen.addEventListener('click', function () { closed(false); store(SEEN, '1'); });
   if (!load('ebru-ribbon-open')) html.classList.add('rb-closed');   // starts closed; Tools opens it
-  var prompt = rb.querySelector('.rb-prompt'), menu = rb.querySelector('.rb-lmenu'), help = rb.querySelector('.rb-help'), lname = rb.querySelector('.rb-lname');
+  else store(SEEN, '1');
+  // A visitor who has never opened Tools gets a small tug on the tab after a quiet moment (twice at most per visit)
+  (function () {
+    var idle = null, left = 2;
+    function arm() {
+      clearTimeout(idle);
+      if (!left || load(SEEN)) { ['pointermove', 'scroll', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, arm); }); return; }
+      idle = setTimeout(function () {
+        if (!wide.matches || !html.classList.contains('rb-closed')) return arm();
+        left--; reopen.classList.remove('rb-nudge'); void reopen.offsetWidth; reopen.classList.add('rb-nudge');
+        arm();
+      }, left === 2 ? 4000 : 12000);
+    }
+    reopen.addEventListener('animationend', function (e) { if (e.target === reopen && e.animationName === 'rb-glow') reopen.classList.remove('rb-nudge'); });
+    ['pointermove', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, arm, { passive: true }); });
+    arm();
+  })();
+  var prompt = rb.querySelector('.rb-prompt'), menu = rb.querySelector('.rb-lmenu'), imenu = rb.querySelector('.rb-imenu'), help = rb.querySelector('.rb-help'), lname = rb.querySelector('.rb-lname');
   function say(t, hot) { prompt.textContent = t; prompt.classList.toggle('hot', !!hot); }
   function run(c) { if (window.BP) window.BP.run(c); }
 
-  function fill() {
-    var L = (window.BP && window.BP.layers) || [];
-    menu.innerHTML = L.map(function (l) { return '<button type="button" data-l="' + l + '">' + l + '</button>'; }).join('');
+  function fill(m) {
+    var L = (window.BP && window.BP.layers) || [], cur = rb.querySelector('.rb-layer').classList.contains('iso') ? lname.textContent.toUpperCase() : '';
+    m.innerHTML = L.map(function (l) {
+      var n = document.querySelectorAll('[data-layers~="' + l + '"]').length;
+      return '<button type="button" data-l="' + l + '"' + (l === cur ? ' aria-current="true"' : '') + '>' + l.charAt(0) + l.slice(1).toLowerCase() + '<small>' + n + '</small></button>';
+    }).join('');
   }
+  function shut() { menu.hidden = true; imenu.hidden = true; help.hidden = true; }
   rb.addEventListener('click', function (e) {
     var l = e.target.closest('[data-l]');
-    if (l) { run('LAYISO ' + l.dataset.l); lname.textContent = l.dataset.l.charAt(0) + l.dataset.l.slice(1).toLowerCase(); rb.querySelector('.rb-layer').classList.add('iso'); menu.hidden = true; return; }
+    if (l) { run('LAYISO ' + l.dataset.l); lname.textContent = l.dataset.l.charAt(0) + l.dataset.l.slice(1).toLowerCase(); rb.querySelector('.rb-layer').classList.add('iso'); shut(); return; }
     var b = e.target.closest('.rb-btn, .rb-layer'); if (!b) return;
     var k = b.dataset.k;
     if (k === 'zoom') run('ZOOM');
-    else if (k === 'layiso') { fill(); help.hidden = true; menu.hidden = !menu.hidden; }
-    else if (k === 'help') { menu.hidden = true; help.hidden = !help.hidden; }
+    else if (k === 'layiso') {   // the layer combo and the Layiso button each open the category list under themselves
+      var m = b.classList.contains('rb-layer') ? menu : imenu, was = m.hidden;
+      shut(); if (was) { fill(m); m.hidden = false; say('LAYISO  Pick a layer to isolate: ' + ((window.BP && window.BP.layers) || []).join(', ') + '.'); }
+    }
+    else if (k === 'help') { var h = help.hidden; shut(); help.hidden = !h; }
     else if (k === 'layuniso') { run('LAYUNISO'); lname.textContent = 'All layers'; rb.querySelector('.rb-layer').classList.remove('iso'); }
     else if (k === 'grid') { var g = window.BP && window.BP.grid(); b.classList.toggle('on', !!g); }
     else if (k === 'restore') restore();
     else pick(k);
   });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.rb-drop')) { menu.hidden = true; help.hidden = true; } });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.rb-drop')) shut(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'F1' && wide.matches) { e.preventDefault(); help.hidden = !help.hidden; } });
 
   function sync() {
@@ -158,7 +182,7 @@
   }
   function leave() {
     if (!on) return;
-    on = false; hot && cancelHot(); mir && cancelMir();
+    on = false; hot && cancelHot(); mir && cancelMir(); rot && cancelRot();
     sheets.forEach(function (s) {
       ['left', 'top', 'width', 'transform', 'zIndex'].forEach(function (p) { s.style[p] = ''; });
       s.classList.remove('bp-narrow', 'bp-tiny', 'bp-anim');
@@ -172,6 +196,7 @@
     if (!on) { say('Everything is already in its place.'); return; }
     if (hot) cancelHot();
     if (mir) cancelMir();
+    if (rot) cancelRot();
     sheets.forEach(function (s) {
       var o = st.get(s); s.classList.add('bp-anim');
       o.x = o.home.x; o.y = o.home.y; o.w = o.home.w; o.r = 0; o.f = false; apply(s);
@@ -181,6 +206,7 @@
     setTimeout(function () { leave(); pick('select', true); }, 520);
   }
   function pick(t, quiet) {
+    if (rot && t !== 'rotate') cancelRot();
     tool = t;
     if (t !== 'select') enter();
     html.setAttribute('data-bp-tool', t);
@@ -193,7 +219,7 @@
   // ---------- Dragging ----------
   var drag = null;
   function down(e) {
-    if (e.button !== 0 || hot || mir) return;
+    if (e.button !== 0 || hot || mir || rot) return;
     var c = e.target.dataset && e.target.dataset.c;
     if (tool === 'select' && !c) return;
     e.preventDefault();
@@ -201,9 +227,10 @@
     var skin = e.currentTarget, s = skin.parentNode, o = st.get(s);
     front(s);
     if (!c && tool === 'mirror') { startMir(s); return; }
+    if (tool === 'rotate') { startRot(s, c ? e.target : null); return; }
     if (!c && tool === 'stretch') { say('STRETCH  Grab one of the blue corner grips.'); return; }
     var r = s.getBoundingClientRect();
-    drag = { s: s, o: o, c: c, mode: c ? (tool === 'rotate' ? 'rotate' : 'stretch') : tool, x0: e.clientX, y0: e.clientY, ox: o.x, oy: o.y, ow: o.w, or: o.r,
+    drag = { s: s, o: o, c: c, mode: c ? 'stretch' : tool, x0: e.clientX, y0: e.clientY, ox: o.x, oy: o.y, ow: o.w, or: o.r,
       cx: r.left + r.width / 2, cy: r.top + r.height / 2, moved: false };
     drag.a0 = Math.atan2(e.clientY - drag.cy, e.clientX - drag.cx);
     if (c) pivotAt(drag, e.target);   // a corner grip is the base point, as in AutoCAD
@@ -238,13 +265,6 @@
       o.r = ((((d.or + ang) % 360) + 540) % 360) - 180;
       axis(d.px0, d.py0, d.px0 + Math.cos(rd) * len, d.py0 + Math.sin(rd) * len, true);
       d.s.querySelector('.bp-ang').textContent = Math.round(ang) + '°';
-    }
-    else if (mode === 'rotate') {
-      var a = Math.atan2(y - d.cy, x - d.cx), deg = d.or + (a - d.a0) * 180 / Math.PI;
-      if (!shift) deg = Math.round(deg / 15) * 15;
-      deg = ((deg % 360) + 540) % 360 - 180;
-      o.r = deg; o.x = d.ox; o.y = d.oy; o.w = d.ow;
-      d.s.querySelector('.bp-ang').textContent = Math.round(deg) + '°';
     }
     apply(d.s);
   }
@@ -311,7 +331,7 @@
   // ---------- Mirror with a mirror line (pick two points, like AutoCAD) ----------
   var ax = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   ax.setAttribute('class', 'bp-axis');
-  ax.innerHTML = '<line class="ext"/><line class="seg"/><circle r="4"/>';
+  ax.innerHTML = '<line class="ext"/><line class="seg"/><circle r="4"/><rect class="snap" width="12" height="12"/>';
   document.body.appendChild(ax);
   function axis(x1, y1, x2, y2, band) {
     if (x1 === null) { ax.classList.remove('on'); return; }
@@ -337,6 +357,81 @@
     o.r = Math.round((((r % 360) + 540) % 360 - 180) * 10) / 10;
     apply(s);
   }
+  // ---------- ROTATE with Reference (AutoCAD: base point, reference point, new angle) ----------
+  var rot = null;
+  function corners(s) {
+    return Array.prototype.map.call(s.querySelectorAll('.bp-g'), function (g) { var r = g.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+  }
+  function mark(p) {   // Endpoint osnap marker
+    ax.classList.toggle('snapon', !!p);
+    if (p) { var q = ax.querySelector('.snap'); q.setAttribute('x', p[0] - 6); q.setAttribute('y', p[1] - 6); }
+  }
+  function osnap(x, y) {
+    var best = null, bd = 16;
+    corners(rot.s).forEach(function (p) { var d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = p; } });
+    mark(best); return best || [x, y];
+  }
+  function rbase() { var wr = wrap.getBoundingClientRect(); return [rot.b[0] + wr.left, rot.b[1] + wr.top]; }
+  function startRot(s, g) {
+    var o = st.get(s);
+    rot = { s: s, o0: { x: o.x, y: o.y, w: o.w, r: o.r, f: o.f }, step: 1 };
+    s.classList.add('bp-active');
+    document.addEventListener('pointerdown', rotDown, true);
+    document.addEventListener('pointermove', rotMove);
+    if (g) { var r = g.getBoundingClientRect(); setBase(r.left + r.width / 2, r.top + r.height / 2); }
+    else say('ROTATE  Specify base point. Corners snap. (Esc: cancel)', true);
+  }
+  function setBase(x, y) {
+    var wr = wrap.getBoundingClientRect();
+    rot.b = [x - wr.left, y - wr.top]; rot.step = 2;   // kept in board coordinates, so a scroll can't move it
+    axis(x, y, x + 1, y, true);
+    say('ROTATE  Specify reference point: the direction you want to turn. Corners snap. (Enter: rotate by angle, Esc: cancel)', true);
+  }
+  function setRef(a) {
+    rot.ra = a; rot.step = 3; mark(null);
+    say('ROTATE  Specify new angle: the reference follows your mouse, the base point stays. 15° snaps, Shift for free. Click to place.', true);
+  }
+  function turn(x, y, free) {
+    var b = rbase(), p = snap(b[0], b[1], x, y, free), s = rot.s, o = st.get(s), o0 = rot.o0;
+    if (Math.hypot(p[0] - b[0], p[1] - b[1]) < 10) { Object.assign(o, o0); apply(s); axis(b[0], b[1], b[0] + 1, b[1], true); return false; }
+    var d = Math.atan2(p[1] - b[1], p[0] - b[0]) - rot.ra, c = Math.cos(d), sn = Math.sin(d), h = s.offsetHeight;
+    var vx = o0.x + o0.w / 2 - rot.b[0], vy = o0.y + h / 2 - rot.b[1];
+    o.w = o0.w; o.f = o0.f;
+    o.x = rot.b[0] + vx * c - vy * sn - o0.w / 2; o.y = rot.b[1] + vx * sn + vy * c - h / 2;
+    var deg = d * 180 / Math.PI;
+    o.r = Math.round(((((o0.r + deg) % 360) + 540) % 360 - 180) * 10) / 10;
+    apply(s);
+    axis(b[0], b[1], p[0], p[1], true);
+    s.querySelector('.bp-ang').textContent = Math.round(((deg % 360) + 540) % 360 - 180) + '°';
+    return true;
+  }
+  function rotMove(e) {
+    if (!rot) return;
+    if (rot.step === 1) { osnap(e.clientX, e.clientY); return; }
+    if (rot.step === 2) { var b = rbase(), p = osnap(e.clientX, e.clientY); axis(b[0], b[1], Math.hypot(p[0] - b[0], p[1] - b[1]) > 2 ? p[0] : b[0] + 1, p[1], true); return; }
+    turn(e.clientX, e.clientY, e.shiftKey);
+  }
+  function rotDown(e) {
+    if (e.target.closest('.ribbon')) return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.button !== 0) return;
+    if (rot.step === 1) { var p0 = osnap(e.clientX, e.clientY); setBase(p0[0], p0[1]); return; }
+    if (rot.step === 2) {
+      var b = rbase(), p = osnap(e.clientX, e.clientY);
+      if (Math.hypot(p[0] - b[0], p[1] - b[1]) < 8) return;
+      setRef(Math.atan2(p[1] - b[1], p[0] - b[0])); turn(e.clientX, e.clientY, e.shiftKey); return;
+    }
+    if (!turn(e.clientX, e.clientY, e.shiftKey)) return;
+    endRot(); save(); say('ROTATE  Done. Click another sheet, or a corner of one, to rotate it.');
+  }
+  function endRot() {
+    document.removeEventListener('pointerdown', rotDown, true);
+    document.removeEventListener('pointermove', rotMove);
+    rot.s.classList.remove('bp-active'); rot.s.querySelector('.bp-ang').textContent = '';
+    rot = null; axis(null); mark(null);
+  }
+  function cancelRot() { Object.assign(st.get(rot.s), rot.o0); apply(rot.s); endRot(); }
+
   var mir = null;
   function startMir(s) {
     var o = st.get(s);
@@ -379,6 +474,10 @@
     if (mir && !typing0) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); quickFlip(); return; }
       if (e.key === 'Escape') { cancelMir(); return; }
+    }
+    if (rot && !typing0) {
+      if (e.key === 'Enter' && rot.step === 2) { e.preventDefault(); setRef(0); return; }   // no reference: plain angle from east
+      if (e.key === 'Escape') { cancelRot(); pick(tool); return; }
     }
     var typing = /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
     if (hot && (e.key === 'Enter' || e.key === ' ') && !typing) { e.preventDefault(); hot.i = (hot.i + 1) % HOT.length; hotShow(e.shiftKey); hotPrompt(); }

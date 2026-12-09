@@ -549,6 +549,24 @@ html.has-ribbon body { padding-top: 92px; }
 .rb-menu button { display: flex; align-items: center; gap: 8px; text-align: left; padding: 6px 10px; background: transparent; border: 0; color: #e6e9ee; font: 400 0.78rem var(--body); cursor: pointer; }
 .rb-menu button::before { content: ""; width: 10px; height: 10px; background: #ffc94a; border: 1px solid #b08a12; }
 .rb-menu button:hover { background: #4d6a99; }
+.rb-menu button small { margin-left: auto; padding-left: 14px; font: 400 0.7rem var(--mono); color: #8d98a8; }
+.rb-menu button[aria-current] { color: #ffc94a; }
+.rb-imenu { min-width: 190px; }
+/* Menus drop from their button: a short scale + fade on entry, instant on exit */
+.rb-menu { transform-origin: top left; transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.rb-help { transform-origin: top right; }
+@starting-style { .rb-menu { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+/* Tools tab: a small tug after a quiet moment, until the visitor has opened it once */
+.rb-open::after { content: ""; position: absolute; inset: -1px; border: 1px solid #ffc94a; border-top: 0; opacity: 0; pointer-events: none; }
+.rb-open.rb-nudge { animation: rb-tug 900ms cubic-bezier(0.23, 1, 0.32, 1); }
+.rb-open.rb-nudge::after { animation: rb-glow 1400ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes rb-tug { 0% { transform: translateY(0); } 18% { transform: translateY(7px); } 40% { transform: translateY(0); } 58% { transform: translateY(3px); } 76%, 100% { transform: translateY(0); } }
+@keyframes rb-glow { 0%, 100% { opacity: 0; } 25%, 60% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .rb-open.rb-nudge { animation: none; }
+  .rb-menu { transition: opacity 160ms ease; }
+  @starting-style { .rb-menu { transform: none; } }
+}
 .rb-cmdp { flex: 1; min-width: 0; }
 .rb-cmdp .rb-body { align-items: flex-start; padding: 6px 10px; background: #2b313c; margin: 4px; border: 1px solid #222832; }
 .rb-prompt { margin: 0; font: 400 0.74rem/1.5 var(--mono); color: #c9cfd8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -570,6 +588,10 @@ html.has-ribbon body { padding-top: 92px; }
 .bp-axis .ext { stroke: #ffc94a; stroke-width: 1; stroke-dasharray: 12 4 2 4; opacity: .7; }
 .bp-axis .seg { stroke: #ffc94a; stroke-width: 2; }
 .bp-axis circle { fill: #e5484d; stroke: #fff; stroke-width: 1; }
+.bp-axis.snapon { display: block; }
+.bp-axis:not(.on) line, .bp-axis:not(.on) circle { display: none; }
+.bp-axis .snap { display: none; fill: none; stroke: #5fd38d; stroke-width: 2; }
+.bp-axis.snapon .snap { display: block; }
 .rb-x { align-self: flex-start; width: 26px; height: 26px; margin-left: 2px; border: 1px solid transparent; background: transparent; color: #c9cfd8; font: 400 1.2rem/1 var(--body); cursor: pointer; border-radius: 2px; }
 .rb-x:hover { background: #c4373c; border-color: #e5484d; color: #fff; }
 .rb-open { display: none; position: absolute; top: 0; right: 24px; z-index: 62; padding: 9px 18px 10px; background: #3b4453; border: 1px solid #222832; border-top: 0; color: #e6e9ee; font: 500 0.95rem var(--body); cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
