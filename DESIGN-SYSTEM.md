@@ -131,6 +131,7 @@ Two patterns that look alike but have different purposes:
 
 ### Figure (`figure` + `.vp`) · molecule
 - **Anatomy:** viewport frame (white 1.5px edge) + caption (`figcaption`: **Viewport N.** + one sentence). Caption 8px under the image.
+- **Side by side (`.plates`):** figures in a row share one height, so tops and bottoms align and captions start on one line. Each figure carries `style="--ar:W/H"` of its image and takes width in that ratio (no crop, no letterbox); the white edge is an inset outline so it adds no width. Phones stack them.
 
 ---
 
@@ -141,4 +142,4 @@ Two patterns that look alike but have different purposes:
 4. **Add a line to the changelog below** with every change to this file.
 
 ## Changelog
-- **2026-12-09** · v1: tokens, page grid, one right edge (PR 54) · 5 type sizes (PR 55) · 4px type and more negative space (PR 56) · narrower frame on laptops (PR 58) · Gestalt grouping (PR 60) · cover intro on the text edge (PR 61) · colour tokens for the chrome palette, last off-grid spacing moved onto the 4px scale, component specs (PR 62) · whole content drawn at 1920 proportions on desktop, 1 design px = 100vw/1920 (PR 63) · drawing grid and floating command line follow the scale (PR 64) · scale 1600 instead of 1920; home legend attached 16 under the cover (PR 65) · sheet head row: the first phase-tag row shares the title block's first row band (--tb-row = 2×s-4 + bubble), tags centred on the bubble, from 781px up (this change).
+- **2026-12-09** · v1: tokens, page grid, one right edge (PR 54) · 5 type sizes (PR 55) · 4px type and more negative space (PR 56) · narrower frame on laptops (PR 58) · Gestalt grouping (PR 60) · cover intro on the text edge (PR 61) · colour tokens for the chrome palette, last off-grid spacing moved onto the 4px scale, component specs (PR 62) · whole content drawn at 1920 proportions on desktop, 1 design px = 100vw/1920 (PR 63) · drawing grid and floating command line follow the scale (PR 64) · scale 1600 instead of 1920; home legend attached 16 under the cover (PR 65) · sheet head row: the first phase-tag row shares the title block's first row band (--tb-row = 2×s-4 + bubble), tags centred on the bubble, from 781px up (PR 67) · plates side by side: equal height via aspect-ratio widths, images align top and bottom (this change).

@@ -926,3 +926,14 @@ ul.prop-list { gap: var(--s-3); }
 @media (min-width: 781px) {
   .sheet-body > .legend:first-child { min-height: var(--tb-row); margin-top: calc(-1 * var(--pad)); }
 }
+
+/* Plates: figures side by side share one height, so their tops and bottoms
+   align and captions start on one line. Each figure's width follows its image's
+   aspect ratio (--ar = width / height, set on the figure); nothing is cropped or
+   letterboxed. The plate edge is drawn as an outline so it takes no width
+   and the ratio holds to the pixel. */
+@media (min-width: 781px) {
+  .plates { display: flex; align-items: flex-start; }
+  .plates > figure { flex: var(--ar, 1) 1 0; }
+  .plates > figure > .vp:not(.bare) { border: 0; outline: 1.5px solid #fff; outline-offset: -1.5px; }
+}
