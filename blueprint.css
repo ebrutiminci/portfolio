@@ -855,3 +855,11 @@ body, .motto, .links, .cta, .sched, .sched td, .tally li, .quotes p, .timeline b
 :is(.sheet-body, .stack, .glance-head) > * + :is(.cta, .actions) { margin-top: var(--g-action); }
 :is(.sheet-body, .stack) > * + .note { margin-top: var(--g-unit); }
 .moments li { padding: var(--s-4); }
+/* Fixes from the design critique */
+/* Cover intro also stops on the text edge (it was escaping to the frame edge) */
+.cover .cover-main > p.lede, .cover .cover-main > p.motto { max-width: calc(100% - var(--tb-w)); }
+@media (max-width: 759px) {
+  .cover .cover-main > p.lede, .cover .cover-main > p.motto { max-width: none; }
+  /* top label keeps clear of the mark on phones */
+  .cover > .ann:first-of-type { padding-right: calc(40px + var(--s-4)); }
+}
