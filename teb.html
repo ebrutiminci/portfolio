@@ -27,14 +27,12 @@
 <link rel="stylesheet" href="blueprint.css?v=38">
 <style>
 html,body{margin:0}*{box-sizing:border-box}img{max-width:100%}
-.zz{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px 40px;align-items:center;padding:28px 0;border-top:1px dashed var(--line-faint)}
+.zz{--phw:min(300px,calc((100vh - 200px) * .462));display:grid;grid-template-columns:minmax(0,var(--phw)) minmax(0,1fr);gap:20px 40px;align-items:center;padding:28px 0;border-top:1px dashed var(--line-faint)}
 .zz:first-of-type{border-top:0}
-.zz.flip{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+.zz.flip{grid-template-columns:minmax(0,1fr) minmax(0,var(--phw))}
 .zz.flip figure{order:2}
 .zz figure{margin:0;display:grid;gap:8px}
-.zz .vp{width:fit-content;max-width:100%;justify-self:center}
-.zz .vp img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 200px);max-height:calc(100svh - 200px)}
-.zz figcaption{justify-self:center}
+.zz .vp img{display:block;width:100%;height:auto}
 .zz-text{display:grid;gap:14px}
 .zz-text h3{font-size:1.6rem;letter-spacing:.02em}
 .zz-text .k{font:500 .74rem var(--mono);color:var(--mark);letter-spacing:.08em}
