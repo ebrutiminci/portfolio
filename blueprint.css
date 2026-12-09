@@ -913,8 +913,6 @@ ul.prop-list { gap: var(--s-3); }
 @media (min-width: 1200px) {
   /* the drawing grid scales with the drawing, like the zoomed-out view */
   body { background-size: calc(120 * var(--u)) calc(120 * var(--u)), calc(120 * var(--u)) calc(120 * var(--u)), calc(24 * var(--u)) calc(24 * var(--u)), calc(24 * var(--u)) calc(24 * var(--u)); }
-  /* floating command line no wider than the text column */
-  .sb-cmd { width: min(calc(560 * var(--u)), calc(100% - 32px)); }
 }
 /* Home: the layer legend belongs to the cover box: one unit, 16 under it */
 .wrap > .cover:has(+ .legend) { margin-bottom: calc(var(--s-4) - var(--section)); }
@@ -937,3 +935,46 @@ ul.prop-list { gap: var(--s-3); }
   .plates > figure { flex: var(--ar, 1) 1 0; }
   .plates > figure > .vp:not(.bare) { border: 0; outline: 1.5px solid #fff; outline-offset: -1.5px; }
 }
+
+/* Legend key: what a filled vs. outlined phase tag means */
+.legend .key { display: inline-flex; align-items: center; gap: var(--s-2); }
+@media (min-width: 781px) { .legend .key { margin-left: auto; } }
+.legend .key .sw { display: inline-block; width: var(--s-3); height: var(--s-3); border: 1px solid var(--line-soft); }
+.legend .key .sw.on { background: var(--line); border-color: var(--line); }
+.legend .key .sw:not(.on) { margin-left: var(--s-3); }
+
+/* Moments: five cells read as 3 + 2 on desktop so no label breaks mid-word */
+@media (min-width: 781px) {
+  .moments { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .moments li { grid-column: span 2; }
+  .moments li:nth-child(n+4) { grid-column: span 3; border-top: 1px dashed var(--line-faint); }
+  .moments li:nth-child(4) { border-left: 0; }
+}
+
+/* Command line docks at the right end of the status bar on desktop instead of
+   floating over the reading area (AutoCAD keeps it on the bottom edge too).
+   The bar keeps the slot free with its right padding. */
+@media (min-width: 760px) {
+  :root { --cmd-w: 200px; }
+  .statusbar { padding-right: var(--cmd-w); }
+  .sb-cmd { position: fixed; left: auto; right: 0; bottom: 0; transform: none; margin: 0; width: var(--cmd-w); height: 34px; border: 0; border-top: 1px solid var(--ui-border); border-left: 1px solid var(--ui-border); background: var(--ui-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sb-cmd:focus-within, .sb-cmd:hover { background: var(--ui-active); }
+  .sb-cmd .sb-out { left: auto; right: 0; }
+  body.has-statusbar { padding-bottom: 64px !important; }
+}
+@media (min-width: 1200px) { :root { --cmd-w: min(400px, 31vw); } }
+@media (min-width: 760px) and (max-width: 959px) { :root { --cmd-w: 120px; } .sb-mode { display: none; } }
+
+/* Phone tab bar: every tab a 44px+ target at a readable size; the strip scrolls
+   sideways under the sticky ⌘ and # buttons, whose shadow hints at more tabs. */
+@media (max-width: 759px) {
+  .statusbar .sb-tab { flex: 0 0 auto; min-width: 44px; justify-content: center; padding: 0 var(--s-4); font-size: var(--fs-4); clip-path: none; }
+  .statusbar .sb-tab + .sb-tab { border-left: 1px solid var(--ui-border); }
+  .statusbar .sb-tab[href$="#s3"] { display: flex; }
+  .statusbar .sb-cmdbtn { box-shadow: -12px 0 12px -4px var(--ui-bg); }
+}
+
+/* Back link stays at the top of the page instead of riding over the sheet
+   frames while scrolling; the status bar's Model tab is the way home from anywhere. */
+.crumb { position: static; }
+@media (max-width: 699px) { .wrap > .cover:has(+ .legend) { margin-bottom: calc(var(--s-4) - var(--s-9b)); } }

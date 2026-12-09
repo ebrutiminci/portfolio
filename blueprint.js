@@ -314,3 +314,10 @@ document.querySelectorAll('table.sched').forEach(function (t) {
     Array.prototype.forEach.call(tr.children, function (td, i) { if (heads[i]) td.setAttribute('data-label', heads[i]); });
   });
 });
+
+/* Phone tab bar scrolls: bring the current tab into view on load */
+(function () {
+  var bar = document.querySelector('.statusbar'), on = bar && bar.querySelector('.sb-tab.on');
+  if (!on || bar.scrollWidth <= bar.clientWidth) return;
+  bar.scrollLeft = Math.max(0, on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2);
+})();
