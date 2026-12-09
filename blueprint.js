@@ -88,7 +88,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     APP: ['ScrUX – UX Research App', 'app.html'],
     TOOLS: ['Studio drawing tools', 'tools.html'],
     MAKING: ['3D printed objects', 'making.html'],
-    BUS: ['Bus widget', home + '#s3'],
+    BUS: ['Bus widget', 'bus.html'],
     CV: ['Open CV', 'Ebru-Timinci-CV.pdf?v=20261129g'],
     LINKEDIN: ['LinkedIn', 'https://www.linkedin.com/in/ebru-timinci/'],
     GITHUB: ['GitHub', 'https://github.com/ebrutiminci'],
@@ -118,7 +118,7 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
   bar.innerHTML =
     '<span class="sb-menu" aria-hidden="true"><i></i><i></i><i></i></span>' +
     tab('model', 'Model', 'index.html') + tab('teb', 'TEB', 'teb.html') + tab('app', 'ScrUX', 'app.html') +
-    tab('layout1', 'Revolut', 'casestudy.html') + tab('bus', 'Bus<span class="sb-long">&nbsp;Widget</span>', home + '#s3') +
+    tab('layout1', 'Revolut', 'casestudy.html') + tab('bus', 'Bus<span class="sb-long">&nbsp;Widget</span>', 'bus.html') +
     tab('layout2', 'Thesis', 'thesis.html') + tab('tools', 'Tools', 'tools.html') + tab('making', 'Making', 'making.html') +
     '<span class="sb-iso" hidden></span>' +
     '<span class="sb-mode">' + (space === 'model' ? 'MODEL' : 'PAPER') + '</span>' +

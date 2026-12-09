@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="LPP bus widget by Ebru Timinci: an Android home-screen widget that shows the next bus in Ljubljana, designed and built.">
+<link rel="icon" href="favicon.ico?v=22" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=22" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=22" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>LPP bus widget</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ebru Timinci">
+<meta property="og:title" content="LPP bus widget">
+<meta property="og:description" content="LPP bus widget by Ebru Timinci: an Android home-screen widget that shows the next bus in Ljubljana, designed and built.">
+<meta property="og:url" content="https://ebrutiminci.com/bus.html">
+<meta property="og:image" content="https://ebrutiminci.com/img/bus-widget.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="474">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ebrutiminci.com/bus.html">
+<meta name="space" content="bus">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="blueprint.css?v=56">
+<style>html,body{margin:0}*{box-sizing:border-box}img{max-width:100%}</style>
+  <!-- Vercel Web Analytics: counts visits, no cookies -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="crumb" aria-label="Back"><a href="index.html">← Drawing set</a><span class="ann">/ Sheet 04, detail</span></nav>
+
+  <header class="cover hero">
+    <p class="ann">Sheet 04 · Android widget · Ljubljana · 2026</p>
+    <div class="cover-main">
+      <h1>LPP bus widget<small>The next bus, on the home screen</small></h1>
+      <p class="lede">The next bus from home and from work, right on the phone's home screen, so I never open an app at the stop.</p>
+      <p class="motto"><b>"* = timetable."</b> The widget's footer, so a timetable time is never mistaken for live GPS</p>
+      <div class="legend"><span class="tag">Plan</span><span class="tag on">Research</span><span class="tag">Synthesize</span><span class="tag on">Design</span><span class="tag on">Build</span></div>
+    </div>
+    <a class="cta cover-cta" href="https://github.com/ebrutiminci/lpp-bus-widget/releases/latest/download/lpp-bus.apk" rel="noopener">Install on Android →</a>
+  </header>
+
+  <article class="sheet featured" id="widget" aria-labelledby="b1">
+    <div class="sheet-body">
+      <p class="ann">Design</p>
+      <h2 id="b1">Two stops, one glance</h2>
+      <p>The widget answers one question: when does my bus come? It shows up to two stops side by side, for example home and work, with arrival times such as 09:52. Everything else stays in the app.</p>
+      <figure>
+        <div class="vp"><img src="img/bus-widget.jpg" alt="Android home-screen widget showing the next bus from home at 13:26 (timetable) and from work at 13:15, with the next departures below" width="1000" height="474"></div>
+        <figcaption><b>Viewport A.</b> Two stops, one glance. "* = timetable" sits in the footer.</figcaption>
+      </figure>
+    </div>
+    <aside class="titleblock" aria-label="Sheet details">
+      <div class="no"><span class="bubble"><span class="t">04</span><span class="b">A1</span></span><span class="ann">Detail 1<br>Widget</span></div>
+      <div><span class="ann">Type</span><b>Android home-screen widget</b></div>
+      <div><span class="ann">Stops</span><b>Up to 2, side by side</b></div>
+      <div><span class="ann">Data</span><b>LPP open data API</b></div>
+    </aside>
+  </article>
+
+  <article class="sheet" id="decisions" aria-labelledby="b2">
+    <div class="sheet-body">
+      <p class="ann">Design</p>
+      <h2 id="b2">Design decisions</h2>
+      <div class="sched-wrap"><table class="sched">
+        <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Pick the bus the way it's written on the bus</td><td>You search your stop, then tick the bus as the sign shows it, for example 3 → RUDNIK. The app works out which side of the road you need, so nobody has to know stop codes or directions.</td></tr>
+          <tr><td>A star for timetable times</td><td>Live GPS and timetable times look the same as plain numbers. A * marks the timetable ones, and the footer says so, so a guess is never read as a fact.</td></tr>
+          <tr><td>Tap to refresh</td><td>One tap on the widget fetches new times. When a bus has left, the next one moves up by itself.</td></tr>
+          <tr><td>Refresh only when you usually look</td><td>About every 15 minutes, during the hours you usually look. Those hours are learned from your taps and stay on the phone.</td></tr>
+          <tr><td>Say when there's an update</td><td>The app tells you when a new version is out. Updating keeps your stops.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Open question: do people notice the star? A short survey is testing it.</p>
+    </div>
+    <aside class="titleblock" aria-label="Sheet details">
+      <div class="no"><span class="bubble"><span class="t">04</span><span class="b">A2</span></span><span class="ann">Detail 2<br>Decisions</span></div>
+      <div><span class="ann">Decisions</span><b>5</b></div>
+      <div><span class="ann">Refresh</span><b>Tap, or about every 15 min</b></div>
+      <div><span class="ann">Privacy</span><b>Usage hours stay on the phone</b></div>
+    </aside>
+  </article>
+
+  <article class="sheet" id="build" aria-labelledby="b3">
+    <div class="sheet-body">
+      <p class="ann">Build</p>
+      <h2 id="b3">Install and releases</h2>
+      <ol class="steps">
+        <li><b>Install.</b> On an Android phone, open the install link and tap Install. If Android asks, allow installing apps from the browser.</li>
+        <li><b>Add the widget.</b> Long-press the home screen → Widgets → LPP Bus, and drag it onto the screen.</li>
+        <li><b>Choose your stops.</b> Open the LPP Bus app, search a stop and tick your bus.</li>
+        <li><b>Update.</b> Open the same link again and tap Update. Your stops are kept.</li>
+      </ol>
+      <p>Every push to the main branch builds a signed APK on GitHub Actions and publishes it as a new release, so nobody needs Android Studio. The signing key lives only in the repository's secrets, never in the code, because every release has to be signed with the same key or phones refuse the update.</p>
+      <p class="note">Bus data comes from the LPP open data API (data.lpp.si). This project isn't made by or affiliated with LPP.</p>
+      <a class="cta ghost" href="https://github.com/ebrutiminci/lpp-bus-widget" target="_blank" rel="noopener">View the code on GitHub →</a>
+    </div>
+    <aside class="titleblock" aria-label="Sheet details">
+      <div class="no"><span class="bubble"><span class="t">04</span><span class="b">A3</span></span><span class="ann">Detail 3<br>Build</span></div>
+      <div><span class="ann">Stack</span><b>Java, Android, GitHub Actions</b></div>
+      <div><span class="ann">Releases</span><b>Signed APK on every push</b></div>
+      <div><span class="ann">License</span><b>GPL-3.0</b></div>
+    </aside>
+  </article>
+
+</main>
+<footer class="cmd" aria-label="Contact">
+  <div class="cmd-in">
+    <span class="prev">Command: OPEN Sheet_04_detail</span>
+    <div class="now"><span class="prompt">Command:</span>
+      <button type="button" class="cmdbtn" data-copy="ebru.timinci@gmail.com">COPY_EMAIL</button>
+      <a class="cmdbtn" href="Ebru-Timinci-CV.pdf?v=20261129g" target="_blank" rel="noopener">OPEN_CV</a>
+      <a class="cmdbtn" href="https://www.linkedin.com/in/ebru-timinci/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a class="cmdbtn" href="https://github.com/ebrutiminci" target="_blank" rel="noopener">GITHUB</a>
+      <a class="cmdbtn" href="https://x.com/ebrutiminci" target="_blank" rel="noopener">X</a><span class="caret" aria-hidden="true"></span>
+    </div>
+    <span class="out" aria-live="polite">ebru.timinci@gmail.com · İzmir, Turkey</span>
+  </div>
+</footer>
+<script src="blueprint.js?v=32"></script>
+<script src="tools.js?v=27"></script>
+</body>
+</html>
