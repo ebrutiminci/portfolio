@@ -936,12 +936,6 @@ ul.prop-list { gap: var(--s-3); }
   .plates > figure > .vp:not(.bare) { border: 0; outline: 1.5px solid #fff; outline-offset: -1.5px; }
 }
 
-/* Legend key: what a filled vs. outlined phase tag means */
-.legend .key { display: inline-flex; align-items: center; gap: var(--s-2); }
-@media (min-width: 781px) { .legend .key { margin-left: auto; } }
-.legend .key .sw { display: inline-block; width: var(--s-3); height: var(--s-3); border: 1px solid var(--line-soft); }
-.legend .key .sw.on { background: var(--line); border-color: var(--line); }
-.legend .key .sw:not(.on) { margin-left: var(--s-3); }
 
 /* Moments: five cells read as 3 + 2 on desktop so no label breaks mid-word */
 @media (min-width: 781px) {
