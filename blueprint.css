@@ -987,3 +987,21 @@ ul.prop-list { gap: var(--s-3); }
 .lang a[aria-current] { background: var(--mark); color: var(--mark-ink); }
 .lang a:not([aria-current]):hover { background: rgba(255, 200, 70, 0.16); color: var(--mark); }
 .lang a:focus-visible { outline: 2px dashed var(--mark); outline-offset: 2px; }
+
+/* Lists: the marker starts on the text edge, the text hangs one fixed indent in */
+.steps { list-style: none; padding-left: 0; counter-reset: step; }
+.steps > li { position: relative; padding-left: var(--s-6); counter-increment: step; }
+ol.steps > li::before { content: counter(step) "."; position: absolute; left: 0; top: 0; font-variant-numeric: tabular-nums; }
+ul.steps > li::before { content: ""; position: absolute; left: 0; top: calc(0.5lh - 2px); width: 4px; height: 4px; background: currentColor; }
+
+/* Sheet head row also for an eyebrow label (.ann) that opens a sheet:
+   it sits in the title block's first-row band, centred on the bubble. */
+@media (min-width: 781px) {
+  .sheet-body > .ann:first-child { display: flex; align-items: center; min-height: var(--tb-row); margin-top: calc(-1 * var(--pad)); margin-bottom: 0; }
+}
+
+/* Detail pages: the way home sits at the left end of the status bar, visible
+   at any scroll position without covering the drawing. */
+.sb-back { display: flex; align-items: center; flex: 0 0 auto; padding: 0 var(--s-4); color: var(--mark); text-decoration: none; font-weight: 600; white-space: nowrap; border-right: 1px solid var(--ui-border); }
+.sb-back:hover { background: var(--ui-active); color: var(--mark); }
+@media (max-width: 759px) { .sb-back { min-width: 44px; justify-content: center; padding: 0 var(--s-3); position: sticky; left: 0; z-index: 1; background: var(--ui-bg); } }

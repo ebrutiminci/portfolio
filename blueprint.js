@@ -116,7 +116,8 @@ if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', fun
     return '<a class="sb-tab' + (space === id ? ' on' : '') + '" href="' + href + '"' + (space === id ? ' aria-current="page"' : '') + '>' + label + '</a>';
   }
   bar.innerHTML =
-    '<span class="sb-menu" aria-hidden="true"><i></i><i></i><i></i></span>' +
+    (space === 'model' ? '<span class="sb-menu" aria-hidden="true"><i></i><i></i><i></i></span>'
+      : '<a class="sb-back" href="index.html" title="Back to the drawing set">\u2190<span class="sb-long">&nbsp;Drawing set</span></a>') +
     tab('model', 'Model', 'index.html') + tab('teb', 'TEB', 'teb.html') + tab('app', 'ScrUX', 'app.html') +
     tab('layout1', 'Revolut', 'casestudy.html') + tab('bus', 'Bus<span class="sb-long">&nbsp;Widget</span>', 'bus.html') +
     tab('layout2', 'Thesis', 'thesis.html') + tab('tools', 'Tools', 'tools.html') + tab('making', 'Making', 'making.html') +
